@@ -7,7 +7,7 @@ export const authApi = {
   },
   me: async () => {
     const { data } = await api.get("/auth/me");
-    return data;
+    return data.data;
   },
   logout: async () => {
     await api.post("/auth/logout");

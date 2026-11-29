@@ -1,54 +1,77 @@
-import { Badge } from "@/components/ui/badge";
+// import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuPortal,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
+  // DropdownMenuPortal,
+  // DropdownMenuSub,
+  // DropdownMenuSubContent,
+  // DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown";
 import { useChangeLocale, useLocale, useTranslations } from "@/i18n";
-import { getLanguage, languages } from "@/i18n/languages";
-import type { Locale } from "@/i18n/routing";
+// import { getLanguage, languages } from "@/i18n/languages";
+// import type { Locale } from "@/i18n/routing";
 import {
+  // GearIcon,
+  // GlobeIcon,
+  // InfoCircleIcon,
+  // UserCircleIcon,
   ChevronDownIcon,
-  GearIcon,
-  GlobeIcon,
-  InfoCircleIcon,
   LogOutIcon,
-  UserCircleIcon,
 } from "@/icons";
 import { cn } from "@/utils";
+import { capitalize} from "@/utils/helpers";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
+// ADDED: Imports for Logout
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { authApi } from "@/api/auth-api";
+import { useAuthStore } from "@/store/auth-store";
 
 export default function UserDropdown() {
   const t = useTranslations("userDropdown");
-  const locale = useLocale() as Locale;
-  const navigate = useNavigate();
-  const changeLocale = useChangeLocale();
-  const { pathname } = useLocation();
+  // const locale = useLocale() as Locale;
+  const navigate = useNavigate(); // <-- Uncommented this
+  // const changeLocale = useChangeLocale();
+  // const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
-  const currentLang = getLanguage(locale);
-  const CurrentFlagIcon = currentLang.FlagIcon;
+  // ADDED: Zustand and React Query hooks
+  const user = useAuthStore((state) => state.user);
+  const clearUser = useAuthStore((state) => state.clearUser);
+  const queryClient = useQueryClient();
 
-  const handleSelectLanguage = (id: Locale) => {
-    changeLocale(id);
-    navigate(pathname, { replace: true });
-  };
+  // ADDED: Logout Mutation
+  const logoutMutation = useMutation({
+    mutationFn: authApi.logout,
+    onSettled: async () => {
+      await queryClient.cancelQueries();
+      clearUser();
+      queryClient.clear();
+      navigate("/signin", { replace: true });
+    },
+  });
+
+  // const currentLang = getLanguage(locale);
+  // const CurrentFlagIcon = currentLang.FlagIcon;
+
+  // const handleSelectLanguage = (id: Locale) => {
+  //   changeLocale(id);
+  //   navigate(pathname, { replace: true });
+  // };
 
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger className="dropdown-toggle flex items-center text-gray-700 dark:text-gray-400">
-        <span className="me-3 h-11 w-11 overflow-hidden rounded-lg">
+        {/* <span className="me-3 h-11 w-11 overflow-hidden rounded-lg">
           <img src="/images/user/owner.png" alt="User" className="size-11" />
-        </span>
+        </span> */}
 
-        <span className="me-1 block text-sm font-medium">Musharof</span>
+        <span className="me-1 block text-sm font-medium">
+          {user?.name ? capitalize(user.name) : "User"}
+        </span>
 
         <ChevronDownIcon
           className={cn(
@@ -61,31 +84,31 @@ export default function UserDropdown() {
       <DropdownMenuContent align="end" sideOffset={12} className="w-65 p-3">
         <div className="px-3 py-2">
           <span className="block text-sm font-medium text-gray-700 dark:text-gray-400">
-            Musharof Chowdhury
+            {user?.name ? capitalize(user.name) : "User"}
           </span>
           <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-400">
-            randomuser@pimjo.com
+            {user?.email || "user@example.com"}
           </span>
         </div>
 
         <DropdownMenuSeparator />
-
+        {/* 
         <DropdownMenuItem render={<Link to="/profile" />}>
           <UserCircleIcon className="size-6" />
           {t("editProfile")}
-        </DropdownMenuItem>
+        </DropdownMenuItem> */}
 
-        <DropdownMenuItem render={<Link to="/profile" />}>
+        {/* <DropdownMenuItem render={<Link to="/profile" />}>
           <GearIcon className="size-6" />
           {t("accountSettings")}
-        </DropdownMenuItem>
+        </DropdownMenuItem> */}
 
-        <DropdownMenuItem render={<Link to="/profile" />}>
+        {/* <DropdownMenuItem render={<Link to="/profile" />}>
           <InfoCircleIcon className="size-6" />
           {t("support")}
-        </DropdownMenuItem>
+        </DropdownMenuItem> */}
 
-        <DropdownMenuSub>
+        {/* <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <GlobeIcon className="size-6" />
             <span>{t("language")}</span>
@@ -143,13 +166,18 @@ export default function UserDropdown() {
               })}
             </DropdownMenuSubContent>
           </DropdownMenuPortal>
-        </DropdownMenuSub>
+        </DropdownMenuSub> */}
 
-        <DropdownMenuSeparator />
+        {/* <DropdownMenuSeparator /> */}
 
-        <DropdownMenuItem variant="destructive" render={<Link to="/signin" />}>
+        {/* CHANGED: Replaced the Link with an onClick to trigger logout */}
+        <DropdownMenuItem
+          variant="destructive"
+          onClick={() => logoutMutation.mutate()}
+          disabled={logoutMutation.isPending}
+        >
           <LogOutIcon />
-          {t("signOut")}
+          {logoutMutation.isPending ? "Signing out..." : t("signOut")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

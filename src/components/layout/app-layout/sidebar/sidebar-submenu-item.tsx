@@ -2,6 +2,8 @@ import { useTranslations } from "@/i18n";
 import { cn } from "@/utils";
 import { Link } from "react-router";
 import type { SubItem } from "./types";
+import { capitalize } from "@/utils/helpers";
+
 
 interface SidebarSubmenuItemProps {
   subItem: SubItem;
@@ -27,7 +29,7 @@ export default function SidebarSubmenuItem({
         )}
       >
         {/* {t(`items.${subItem.key}`)} */}
-        {subItem.key}
+        {capitalize(subItem.key)}
         <span className="ms-auto flex items-center gap-1">
           {subItem.new && (
             <span

@@ -10,6 +10,8 @@ import { cn } from "@/utils";
 import { Link } from "react-router";
 import SidebarSubmenuItem from "./sidebar-submenu-item";
 import type { NavItem } from "./types";
+import { capitalize } from "@/utils/helpers";
+
 
 interface SidebarMenuItemProps {
   nav: NavItem;
@@ -62,7 +64,8 @@ export default function SidebarMenuItem({
               {nav.icon}
             </span>
             {showContent && (
-              <span className="menu-item-text">{t(`items.${nav.key}`)}</span>
+              // <span className="menu-item-text">{t(`items.${nav.key}`)}</span>
+              <span className="menu-item-text">{capitalize(nav.key)}</span>
             )}
             {nav.new && showContent && (
               <span
@@ -121,7 +124,8 @@ export default function SidebarMenuItem({
               {nav.icon}
             </span>
             {showContent && (
-              <span className="menu-item-text">{t(`items.${nav.key}`)}</span>
+              // <span className="menu-item-text">{t(`items.${nav.key}`)}</span>
+              <span className="menu-item-text">{capitalize(nav.key)}</span>
             )}
           </Link>
         )

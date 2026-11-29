@@ -4,13 +4,15 @@ import axios from "axios";
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 5 * 60 * 1000, // 5 minutes
+      // 60s is too short for a POS and causes too many background refetches.
+      staleTime: 5 * 60 * 1000,
       refetchOnWindowFocus: false,
       retry: (failureCount, error) => {
-        // Don't retry network errors (backend is down)
+        // Don't retry network errors (backend is down).
         if (axios.isAxiosError(error) && !error.response) {
           return false;
         }
+        // Retry other errors (e.g. 500) only once.
         return failureCount < 1;
       },
     },
