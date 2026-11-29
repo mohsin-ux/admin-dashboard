@@ -2,10 +2,10 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { OctagonAlertIcon } from "@/icons";
 import { Link } from "react-router";
 
-export default function ErrorAlert() {
+export default function ErrorAlert({title, message}: any) {
   return (
     <div className="space-y-4">
-      <Alert variant="destructive" className="p-4">
+      {/* <Alert variant="destructive" className="p-4">
         <OctagonAlertIcon className="size-5" />
         <AlertTitle>Error Message</AlertTitle>
         <AlertDescription>
@@ -17,14 +17,12 @@ export default function ErrorAlert() {
             Learn more
           </Link>
         </AlertDescription>
-      </Alert>
+      </Alert> */}
 
       <Alert variant="destructive" className="p-4">
         <OctagonAlertIcon className="size-5" />
-        <AlertTitle>Error Message</AlertTitle>
-        <AlertDescription>
-          Be cautious when performing this action.
-        </AlertDescription>
+        <AlertTitle>{title}</AlertTitle>
+        <AlertDescription>{message}</AlertDescription>
       </Alert>
     </div>
   );

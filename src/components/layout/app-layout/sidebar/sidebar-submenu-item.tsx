@@ -26,7 +26,8 @@ export default function SidebarSubmenuItem({
             : "menu-dropdown-item-inactive",
         )}
       >
-        {t(`items.${subItem.key}`)}
+        {/* {t(`items.${subItem.key}`)} */}
+        {subItem.key}
         <span className="ms-auto flex items-center gap-1">
           {subItem.new && (
             <span

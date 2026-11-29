@@ -8,15 +8,25 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { Link } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
 import { EyeCloseIcon, EyeIcon } from "@/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { useMutation } from "@tanstack/react-query"; // <-- Added
+import { toast } from "sonner"; // Assuming you want toasts, or use alert()
 import { signInSchema, type SignInFormData } from "./schema";
+import { authApi } from "@/api/auth-api"; // <-- Import your API
+import { useAuthStore } from "@/store/auth-store"; // <-- Import Zustand
+import ErrorAlert from "@/pages/others/ui-elements/alerts/components/error-alert";
 
 export default function SignInFormFields() {
   const [showPassword, setShowPassword] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null); // <-- ADD THIS
+
+  const navigate = useNavigate();
+  const location = useLocation();
+  const setUser = useAuthStore((state) => state.setUser);
 
   const {
     register,
@@ -33,8 +43,32 @@ export default function SignInFormFields() {
     mode: "onTouched",
   });
 
-  const handleFormSubmit = async (_data: SignInFormData) => {
-    // handle submit action
+  // Setup TanStack Query mutation
+  const loginMutation = useMutation({
+    mutationFn: authApi.login,
+    onSuccess: (data) => {
+      setUser(data.user);
+      toast.success("Logged in successfully");
+
+      // Redirect to the page they came from, or home
+      const from = location.state?.from?.pathname || "/";
+      navigate("/", { replace: true });
+      console.log('location',from);
+      
+
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Invalid email or password");
+      setApiError(error.response?.data?.message || "Invalid email or password");
+    },
+  });
+
+  const handleFormSubmit = (data: SignInFormData) => {
+    setApiError(null); // <-- ADD THIS LINE
+    loginMutation.mutate({
+      email: data.email,
+      password: data.password,
+    });
   };
 
   return (
@@ -43,6 +77,7 @@ export default function SignInFormFields() {
       className="space-y-5"
       noValidate
     >
+      {apiError && <ErrorAlert title="Login Failed" message={apiError} />}
       <Field data-invalid={Boolean(errors.email)}>
         <FieldLabel className="mb-1.5 block">
           Email <span className="text-red-500">*</span>
@@ -118,9 +153,11 @@ export default function SignInFormFields() {
           className="w-full"
           size="lg"
           type="submit"
-          disabled={isSubmitting}
+          disabled={isSubmitting || loginMutation.isPending}
         >
-          {isSubmitting ? "Signing In..." : "Sign In"}
+          {isSubmitting || loginMutation.isPending
+            ? "Signing In..."
+            : "Sign In"}
         </Button>
       </div>
     </form>

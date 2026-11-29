@@ -1,4 +1,5 @@
 import AppLayout from "@/components/layout/app-layout";
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute"; // <-- Import it
 import CalendarPage from "@/pages/main/calendar";
 import EcommercePage from "@/pages/main/dashboard/ecommerce";
 import FormElementsPage from "@/pages/main/forms/form-elements";
@@ -16,49 +17,60 @@ import Images from "@/pages/others/ui-elements/images";
 import Videos from "@/pages/others/ui-elements/videos";
 import "flatpickr/dist/flatpickr.css";
 import { Route, Routes } from "react-router";
+import { Toaster } from "sonner";
+import { AuthLoader } from "@/components/auth/AuthLoader";
 
 export default function App() {
   return (
-    <Routes>
-      {/* Dashboard Layout */}
-      <Route element={<AppLayout />}>
-        <Route index element={<EcommercePage />} />
+    <>
+      <AuthLoader>
+        <Routes>
+          {/* Protected Dashboard Layout */}
+          <Route element={<ProtectedRoute />}>
+            {" "}
+            {/* <-- Wraps everything below */}
+            <Route element={<AppLayout />}>
+              <Route index element={<EcommercePage />} />
 
-        {/* Others Page */}
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/calendar" element={<CalendarPage />} />
-        <Route path="/blank" element={<BlankPage />} />
+              {/* Others Page */}
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/calendar" element={<CalendarPage />} />
+              <Route path="/blank" element={<BlankPage />} />
 
-        {/* Forms */}
-        <Route path="/form-elements" element={<FormElementsPage />} />
+              {/* Forms */}
+              <Route path="/form-elements" element={<FormElementsPage />} />
 
-        {/* Tables */}
-        <Route path="/basic-tables" element={<BasicTablesPage />} />
+              {/* Tables */}
+              <Route path="/basic-tables" element={<BasicTablesPage />} />
 
-        {/* Ui Elements */}
-        <Route path="/alerts" element={<Alerts />} />
-        <Route path="/avatars" element={<Avatars />} />
-        <Route path="/badge" element={<Badges />} />
-        <Route path="/buttons" element={<Buttons />} />
-        <Route path="/images" element={<Images />} />
-        <Route path="/videos" element={<Videos />} />
+              {/* Ui Elements */}
+              <Route path="/alerts" element={<Alerts />} />
+              <Route path="/avatars" element={<Avatars />} />
+              <Route path="/badge" element={<Badges />} />
+              <Route path="/buttons" element={<Buttons />} />
+              <Route path="/images" element={<Images />} />
+              <Route path="/videos" element={<Videos />} />
 
-        {/* Charts */}
-        <Route path="/line-chart" element={<LineChartPage />} />
-        <Route path="/bar-chart" element={<BarChartPage />} />
-      </Route>
+              {/* Charts */}
+              <Route path="/line-chart" element={<LineChartPage />} />
+              <Route path="/bar-chart" element={<BarChartPage />} />
+            </Route>
+          </Route>
 
-      {/* Auth Layout */}
-      <Route element={<AuthLayout />}>
-        <Route path="/signin" element={<SignInPage />} />
-        <Route path="/signup" element={<SignUpPage />} />
-      </Route>
+          {/* Public Auth Layout */}
+          <Route element={<AuthLayout />}>
+            <Route path="/signin" element={<SignInPage />} />
+            <Route path="/signup" element={<SignUpPage />} />
+          </Route>
 
-      {/* Full-width / Error / Status Pages */}
-      <Route path="/error-404" element={<Error404Page />} />
+          {/* Full-width / Error / Status Pages */}
+          <Route path="/error-404" element={<Error404Page />} />
 
-      {/* Fallback Route */}
-      <Route path="*" element={<Error404Page />} />
-    </Routes>
+          {/* Fallback Route */}
+          <Route path="*" element={<Error404Page />} />
+        </Routes>
+      </AuthLoader>
+      <Toaster position="top-right" richColors />
+    </>
   );
 }

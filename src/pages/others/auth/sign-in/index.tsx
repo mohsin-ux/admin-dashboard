@@ -24,11 +24,11 @@ export default function SignIn() {
           <SignInHeader />
 
           <div>
-            <SocialButtons />
+            {/* <SocialButtons /> */}
             <AuthDivider />
             <SignInFormFields />
 
-            <div className="mt-5">
+            {/* <div className="mt-5">
               <p className="text-center text-sm font-normal text-gray-700 sm:text-start dark:text-gray-400">
                 Don&apos;t have an account?{" "}
                 <Link
@@ -38,7 +38,7 @@ export default function SignIn() {
                   Sign Up
                 </Link>
               </p>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
