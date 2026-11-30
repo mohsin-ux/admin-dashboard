@@ -6,17 +6,20 @@ import {
   // AppleIcon,
   BoxIcon,
   // EnvatoIcon,
-  HorizontalDotsIcon,
+  PencilIcon,
   // NetflixIcon,
   // PaypalIcon,
   // SpotifyIcon,
   // TeslaIcon,
+  TrashBinIcon,
 } from "@/icons";
 import { cn } from "@/utils";
 import type { Transaction } from "./types";
 
 interface TransactionRowProps {
   transaction: Transaction;
+  onEdit?: (transaction: Transaction) => void;
+  onDelete?: (transaction: Transaction) => void;
 }
 
 const defaultBrand = {
@@ -24,7 +27,11 @@ const defaultBrand = {
   bgClass: "bg-gray-500 dark:bg-gray-600",
 };
 
-export default function TransactionRow({ transaction }: TransactionRowProps) {
+export default function TransactionRow({
+  transaction,
+  onEdit,
+  onDelete,
+}: TransactionRowProps) {
   const brand = defaultBrand;
 
   return (
@@ -68,9 +75,25 @@ export default function TransactionRow({ transaction }: TransactionRowProps) {
         </Badge>
       </TableCell>
       <TableCell className="min-w-16 py-3 pe-5 text-end whitespace-nowrap sm:pe-6">
-        <Button size="icon-sm" variant="ghost" aria-label="More options">
-          <HorizontalDotsIcon className="size-5" />
-        </Button>
+        <div className="flex items-center justify-end gap-1">
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label="Edit product"
+            onClick={() => onEdit?.(transaction)}
+          >
+            <PencilIcon className="size-4" />
+          </Button>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label="Delete product"
+            className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
+            onClick={() => onDelete?.(transaction)}
+          >
+            <TrashBinIcon className="size-4" />
+          </Button>
+        </div>
       </TableCell>
     </TableRow>
   );

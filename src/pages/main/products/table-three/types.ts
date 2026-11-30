@@ -20,9 +20,13 @@ export interface TableThreeProps {
   data?: Transaction[];
   className?: string;
   itemsPerPage?: number;
+  onEdit?: (transaction: Transaction) => void;
+  onDelete?: (transaction: Transaction) => void;
 }
 
 export interface TransactionTableProps {
   table: Table<typeof tableThreeFeatures, Transaction>;
   className?: string;
+  onEdit?: (transaction: Transaction) => void;
+  onDelete?: (transaction: Transaction) => void;
 }

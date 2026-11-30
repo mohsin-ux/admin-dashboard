@@ -45,13 +45,13 @@ export default function CardHeader({
           />
         </InputGroup>
 
-        <Button
+        {/* <Button
           variant="outline"
           className="h-10 shrink-0 px-3.5 text-gray-700 sm:px-4 sm:py-2.5 dark:text-gray-300"
         >
           <CalendarIcon className="size-5" />
           <span className="hidden sm:inline">05 Feb - 06 March</span>
-        </Button>
+        </Button> */}
       </div>
     </div>
   );

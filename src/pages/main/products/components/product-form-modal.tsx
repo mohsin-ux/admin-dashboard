@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { productApi } from "@/api/products.api";
 import { Button } from "@/components/ui/button";
@@ -11,42 +11,61 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { CreateProductPayload, Product } from "@/types/product.types";
 import { toast } from "sonner";
 
 interface ProductFormModalProps {
   isOpen: boolean;
   onClose: () => void;
+  product?: Product | null;
 }
 
-export function ProductFormModal({ isOpen, onClose }: ProductFormModalProps) {
+export function ProductFormModal({
+  isOpen,
+  onClose,
+  product,
+}: ProductFormModalProps) {
   const queryClient = useQueryClient();
+  const isEditing = Boolean(product);
   const [name, setName] = useState("");
   const [sku, setSku] = useState("");
   const [salePrice, setSalePrice] = useState("");
   const [stockQuantity, setStockQuantity] = useState("");
 
-  const createMutation = useMutation({
-    mutationFn: productApi.create,
+  useEffect(() => {
+    if (!isOpen) return;
+    setName(product?.name ?? "");
+    setSku(product?.sku ?? "");
+    setSalePrice(product ? String(product.salePrice) : "");
+    setStockQuantity(product ? String(product.stockQuantity) : "");
+  }, [isOpen, product]);
+
+  const saveMutation = useMutation({
+    mutationFn: (payload: CreateProductPayload) =>
+      product
+        ? productApi.update(product.id, payload)
+        : productApi.create(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["products"] });
-      toast.success("Product created successfully");
+      toast.success(
+        isEditing
+          ? "Product updated successfully"
+          : "Product created successfully",
+      );
       onClose();
-      // Reset form
-      setName("");
-      setSku("");
-      setSalePrice("");
-      setStockQuantity("");
     },
     onError: (error: unknown) => {
       toast.error(
-        error instanceof Error ? error.message : "Failed to create product",
+        error instanceof Error
+          ? error.message
+          : `Failed to ${isEditing ? "update" : "create"} product`,
       );
     },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    createMutation.mutate({
+    saveMutation.mutate({
       name,
       sku: sku || undefined,
       salePrice: Number(salePrice),
@@ -63,7 +82,9 @@ export function ProductFormModal({ isOpen, onClose }: ProductFormModalProps) {
     >
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
-          <DialogTitle>Add New Product</DialogTitle>
+          <DialogTitle>
+            {isEditing ? "Edit Product" : "Add New Product"}
+          </DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -111,8 +132,12 @@ export function ProductFormModal({ isOpen, onClose }: ProductFormModalProps) {
             <Button variant="outline" type="button" onClick={onClose}>
               Cancel
             </Button>
-            <Button type="submit" disabled={createMutation.isPending}>
-              {createMutation.isPending ? "Saving..." : "Save Product"}
+            <Button type="submit" disabled={saveMutation.isPending}>
+              {saveMutation.isPending
+                ? "Saving..."
+                : isEditing
+                  ? "Save Changes"
+                  : "Save Product"}
             </Button>
           </DialogFooter>
         </form>

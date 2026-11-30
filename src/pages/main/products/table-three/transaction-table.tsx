@@ -14,6 +14,8 @@ import type { TransactionTableProps } from "./types";
 export default function TransactionTable({
   table,
   className,
+  onEdit,
+  onDelete,
 }: TransactionTableProps) {
   const rows = table.getRowModel().rows;
 
@@ -62,6 +64,8 @@ export default function TransactionTable({
               <TransactionRow
                 key={row.original.id}
                 transaction={row.original}
+                onEdit={onEdit}
+                onDelete={onDelete}
               />
             ))
           ) : (
