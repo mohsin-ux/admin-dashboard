@@ -22,8 +22,13 @@ export const navItems: NavItem[] = [
   {
     icon: <CalendarIcon className="size-6" />,
     key: "products",
-    path: "/calendar",
+    path: "/products",
   },
+  // {
+  //   icon: <CalendarIcon className="size-6" />,
+  //   key: "calendar",
+  //   path: "/calendar",
+  // },
   {
     icon: <UserCircleIcon className="size-6" />,
     key: "sales",

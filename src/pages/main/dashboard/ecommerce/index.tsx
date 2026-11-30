@@ -6,7 +6,35 @@ import MonthlyTarget from "./components/monthly-target";
 import RecentOrders from "./components/recent-orders";
 import StatisticsChart from "./components/statistics-chart";
 
+import { useQuery } from "@tanstack/react-query";
+import { dashboardApi } from "@/api/dashboard.api";
+import { useAuthStore } from "@/store/auth-store";
+
 export default function EcommercePage() {
+  const user = useAuthStore((state) => state.user);
+
+  // 1. Fetch Summary
+  const { data: summary, isLoading: isSummaryLoading } = useQuery({
+    queryKey: ["dashboard-summary"],
+    queryFn: dashboardApi.getSummary,
+  });
+
+  // 2. Fetch Sales Today
+  const { data: salesToday, isLoading: isSalesLoading } = useQuery({
+    queryKey: ["dashboard-sales-today"],
+    queryFn: dashboardApi.getSalesToday,
+  });
+
+  // 3. Fetch Low Stock (only for Admin/Inventory Manager)
+  const { data: lowStock } = useQuery({
+    queryKey: ["dashboard-low-stock"],
+    queryFn: () => dashboardApi.getLowStock(5),
+    // enabled: user?.role === "ADMIN" || user?.role === "INVENTORY_MANAGER",
+  });
+
+  if (isSummaryLoading || isSalesLoading) {
+    return <div className="p-6 text-gray-500">Loading dashboard...</div>;
+  }
   return (
     <>
       <PageMeta
@@ -15,8 +43,13 @@ export default function EcommercePage() {
       />
 
       <div className="grid grid-cols-12 gap-4 md:gap-6">
+        <div className="col-span-12 space-y-6">
+          <EcommerceMetrics summary={summary} />
+
+          {/* <MonthlySalesChart /> */}
+        </div>
         <div className="col-span-12 space-y-6 xl:col-span-7">
-          <EcommerceMetrics />
+          {/* <EcommerceMetrics summary={summary} /> */}
 
           <MonthlySalesChart />
         </div>

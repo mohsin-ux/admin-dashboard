@@ -139,7 +139,7 @@ export default function MonthlySalesChart() {
             options={options}
             series={series}
             type="bar"
-            height={200}
+            height={370}
           />
         </div>
       </ScrollArea>

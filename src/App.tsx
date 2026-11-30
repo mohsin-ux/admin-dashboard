@@ -19,6 +19,7 @@ import "flatpickr/dist/flatpickr.css";
 import { Route, Routes } from "react-router";
 import { Toaster } from "sonner";
 import { AuthLoader } from "@/components/auth/AuthLoader";
+import ProductList from "./pages/main/products";
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
             {/* <-- Wraps everything below */}
             <Route element={<AppLayout />}>
               <Route index element={<EcommercePage />} />
+              <Route path="/products" element={<ProductList />} />
 
               {/* Others Page */}
               <Route path="/profile" element={<ProfilePage />} />

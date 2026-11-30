@@ -16,7 +16,7 @@ import { Controller, useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query"; // <-- Added
 import { toast } from "sonner"; // Assuming you want toasts, or use alert()
 import { signInSchema, type SignInFormData } from "./schema";
-import { authApi } from "@/api/auth-api"; // <-- Import your API
+import { authApi } from "@/api/auth.api"; // <-- Import your API
 import { useAuthStore } from "@/store/auth-store"; // <-- Import Zustand
 import ErrorAlert from "@/pages/others/ui-elements/alerts/components/error-alert";
 
@@ -53,9 +53,7 @@ export default function SignInFormFields() {
       // Redirect to the page they came from, or home
       const from = location.state?.from?.pathname || "/";
       navigate("/", { replace: true });
-      console.log('location',from);
-      
-
+      console.log("location", from);
     },
     onError: (error: any) => {
       toast.error(error.response?.data?.message || "Invalid email or password");
