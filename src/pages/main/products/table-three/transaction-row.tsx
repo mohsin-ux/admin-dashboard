@@ -2,62 +2,30 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TableCell, TableRow } from "@/components/ui/table";
 import {
-  AmazonIcon,
-  AppleIcon,
-  EnvatoIcon,
+  // AmazonIcon,
+  // AppleIcon,
+  BoxIcon,
+  // EnvatoIcon,
   HorizontalDotsIcon,
-  NetflixIcon,
-  PaypalIcon,
-  SpotifyIcon,
-  TeslaIcon,
+  // NetflixIcon,
+  // PaypalIcon,
+  // SpotifyIcon,
+  // TeslaIcon,
 } from "@/icons";
 import { cn } from "@/utils";
-import type { ReactNode } from "react";
-import type { Transaction, TransactionBrand } from "./types";
+import type { Transaction } from "./types";
 
 interface TransactionRowProps {
   transaction: Transaction;
 }
 
-const brandConfig: Record<
-  TransactionBrand,
-  {
-    icon: ReactNode;
-    bgClass: string;
-  }
-> = {
-  paypal: {
-    icon: <PaypalIcon className="size-4" />,
-    bgClass: "bg-[#1b4bf1] text-white",
-  },
-  apple: {
-    icon: <AppleIcon className="size-4 text-white dark:text-black" />,
-    bgClass: "bg-black dark:bg-white",
-  },
-  netflix: {
-    icon: <NetflixIcon className="size-4" />,
-    bgClass: "bg-black text-white",
-  },
-  tesla: {
-    icon: <TeslaIcon className="size-4 text-white" />,
-    bgClass: "bg-[#E82127]",
-  },
-  amazon: {
-    icon: <AmazonIcon className="size-4.5 text-white" />,
-    bgClass: "bg-black",
-  },
-  spotify: {
-    icon: <SpotifyIcon className="size-4 text-white" />,
-    bgClass: "bg-[#1DB954]",
-  },
-  envato: {
-    icon: <EnvatoIcon className="size-3.5 text-white" />,
-    bgClass: "bg-[#82B541]",
-  },
+const defaultBrand = {
+  icon: <BoxIcon className="size-4 text-white" />,
+  bgClass: "bg-gray-500 dark:bg-gray-600",
 };
 
 export default function TransactionRow({ transaction }: TransactionRowProps) {
-  const brand = brandConfig[transaction.brand];
+  const brand = defaultBrand;
 
   return (
     <TableRow className="h-16 border-b border-gray-100 dark:border-gray-800">
@@ -66,10 +34,10 @@ export default function TransactionRow({ transaction }: TransactionRowProps) {
           <div
             className={cn(
               "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full",
-              brand?.bgClass,
+              brand.bgClass,
             )}
           >
-            {brand?.icon}
+            {brand.icon}
           </div>
           <span className="text-sm font-medium whitespace-nowrap text-gray-800 dark:text-white/90">
             {transaction.name}
@@ -77,7 +45,7 @@ export default function TransactionRow({ transaction }: TransactionRowProps) {
         </div>
       </TableCell>
       <TableCell className="min-w-44 px-4 py-3 text-start text-sm whitespace-nowrap text-gray-700 dark:text-gray-400">
-        {transaction.date}
+        {transaction.brand}
       </TableCell>
       <TableCell className="min-w-32 px-4 py-3 text-start text-sm whitespace-nowrap text-gray-700 dark:text-gray-400">
         {transaction.price}

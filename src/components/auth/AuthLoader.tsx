@@ -1,13 +1,14 @@
+import { Spinner } from "@/components/ui/spinner";
 import { useCurrentUser } from "@/hooks/use-current-user";
-import { Navigate } from "react-router";
 
 export function AuthLoader({ children }: { children: React.ReactNode }) {
-  const { isLoading, isError } = useCurrentUser();
+  const { isLoading } = useCurrentUser();
 
   if (isLoading) {
     return (
-      <div className="flex h-screen items-center justify-center">
-        Loading...
+      <div className="flex flex-col gap-4 h-screen items-center justify-center">
+        <Spinner className="size-20 text-brand-500" />
+        <p className="text-white text-2xl">Loading ....</p>
       </div>
     );
   }

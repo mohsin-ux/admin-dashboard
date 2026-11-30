@@ -1,12 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { productApi } from "@/api/products.api";
-import TableThree from "@/pages/main/tables/basic-tables/table-three";
-import { type Transaction } from "@/pages/main/tables/basic-tables/table-three/types";
+import TableThree from "@/pages/main/products/table-three";
+import { type Transaction } from "@/pages/main/products/table-three/types";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "@/icons";
 import { useAuthStore } from "@/store/auth-store";
+import { useState } from "react";
+import { ProductFormModal } from "./components/product-form-modal";
 
 export default function ProductsPage() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const user = useAuthStore((state) => state.user);
   const canCreate =
     user?.role === "ADMIN" || user?.role === "INVENTORY_MANAGER";
@@ -50,8 +53,8 @@ export default function ProductsPage() {
             Manage your store inventory
           </p>
         </div>
-        {canCreate && (
-          <Button size="sm" onClick={() => alert("Open Modal here")}>
+        {true && (
+          <Button size="sm" onClick={() => setIsModalOpen(true)}>
             <PlusIcon className="mr-2 size-4" /> Add Product
           </Button>
         )}
@@ -59,6 +62,11 @@ export default function ProductsPage() {
 
       {/* The Table Component */}
       <TableThree data={mappedData} />
+
+      <ProductFormModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </div>
   );
 }

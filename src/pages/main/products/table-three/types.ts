@@ -7,7 +7,7 @@ export type TransactionBrand =
   "paypal" | "apple" | "netflix" | "tesla" | "amazon" | "spotify" | "envato";
 
 export interface Transaction {
-  id: string;
+  id: string | number;
   name: string;
   brand: string;
   date: string;

@@ -36,15 +36,14 @@ export const navItems: NavItem[] = [
   },
   {
     icon: <ListIcon className="size-6" />,
-    key: "tables",
-    path: "/basic-tables",
-    // subItems: [{ key: "formElements", path: "/form-elements", pro: false }],
+    key: "forms",
+    subItems: [{ key: "formElements", path: "/form-elements", pro: false }],
   },
-  // {
-  //   key: "tables",
-  //   icon: <TableIcon className="size-6" />,
-  //   subItems: [{ key: "basicTables", path: "/basic-tables", pro: false }],
-  // },
+  {
+    key: "tables",
+    icon: <TableIcon className="size-6" />,
+    subItems: [{ key: "basicTables", path: "/basic-tables", pro: false }],
+  },
   // {
   //   key: "pages",
   //   icon: <PageIcon className="size-6" />,

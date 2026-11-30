@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import CardFooter from "./card-footer";
 import CardHeader from "./card-header";
 import { latestTransactionsData } from "./data";
-import TransactionTable from "./transaction-table";
+import TransactionTable from "@/pages/main/products/table-three/transaction-table";
 import type { TableThreeProps, Transaction } from "./types";
 import {
   tableThreeColumns,
@@ -16,7 +16,7 @@ import {
 export default function TableThree({
   data = latestTransactionsData,
   className,
-  itemsPerPage = 7,
+  itemsPerPage = 10,
 }: TableThreeProps = {}) {
   const [searchQuery, setSearchQuery] = useState("");
   const [pagination, setPagination] = useState<PaginationState>({
