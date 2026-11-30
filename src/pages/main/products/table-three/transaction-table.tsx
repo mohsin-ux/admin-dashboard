@@ -14,6 +14,7 @@ import type { TransactionTableProps } from "./types";
 export default function TransactionTable({
   table,
   className,
+  labels,
   onEdit,
   onDelete,
 }: TransactionTableProps) {
@@ -28,31 +29,31 @@ export default function TransactionTable({
               isHeader
               className="h-11 min-w-44 py-3 ps-5 text-start text-sm font-normal text-gray-500 sm:ps-6 dark:text-gray-400"
             >
-              Product Name
+              {labels.name}
             </TableCell>
             <TableCell
               isHeader
               className="h-11 min-w-44 px-4 py-3 text-start text-sm font-normal text-gray-500 dark:text-gray-400"
             >
-              SKU
+              {labels.brand}
             </TableCell>
             <TableCell
               isHeader
               className="h-11 min-w-32 px-4 py-3 text-start text-sm font-normal text-gray-500 dark:text-gray-400"
             >
-              Sale Price
+              {labels.price}
             </TableCell>
             <TableCell
               isHeader
               className="h-11 min-w-36 px-4 py-3 text-start text-sm font-normal text-gray-500 dark:text-gray-400"
             >
-              Stock Quantity
+              {labels.category}
             </TableCell>
             <TableCell
               isHeader
               className="h-11 min-w-28 px-4 py-3 text-start text-sm font-normal text-gray-500 dark:text-gray-400"
             >
-              Stock Status
+              {labels.status}
             </TableCell>
             <TableCell isHeader className="h-11 min-w-16 py-3 pe-5 sm:pe-6" />
           </TableRow>

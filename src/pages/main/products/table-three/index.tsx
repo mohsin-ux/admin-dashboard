@@ -17,9 +17,10 @@ export default function TableThree({
   data = latestTransactionsData,
   className,
   itemsPerPage = 10,
+  labels,
   onEdit,
   onDelete,
-}: TableThreeProps = {}) {
+}: TableThreeProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
@@ -84,7 +85,12 @@ export default function TableThree({
       />
 
       <CardContent className="p-0">
-        <TransactionTable table={table} onEdit={onEdit} onDelete={onDelete} />
+        <TransactionTable
+          table={table}
+          labels={labels}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
       </CardContent>
 
       <CardFooter

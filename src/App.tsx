@@ -20,6 +20,7 @@ import { Route, Routes } from "react-router";
 import { Toaster } from "sonner";
 import { AuthLoader } from "@/components/auth/AuthLoader";
 import ProductList from "./pages/main/products";
+import SalesPage from "./pages/main/sales";
 
 export default function App() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route index element={<EcommercePage />} />
               <Route path="/products" element={<ProductList />} />
+              <Route path="/sales" element={<SalesPage />} />
 
               {/* Others Page */}
               <Route path="/profile" element={<ProfilePage />} />

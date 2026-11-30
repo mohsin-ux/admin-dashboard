@@ -3,7 +3,10 @@ import { productApi } from "@/api/products.api";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "@/icons";
 import TableThree from "@/pages/main/products/table-three";
-import { type Transaction } from "@/pages/main/products/table-three/types";
+import {
+  type TableThreeLabels,
+  type Transaction,
+} from "@/pages/main/products/table-three/types";
 import { useAuthStore } from "@/store/auth-store";
 import type { Product } from "@/types/product.types";
 import { useState } from "react";
@@ -60,6 +63,14 @@ export default function ProductsPage() {
       status: p.stockQuantity > 5 ? "Success" : "Failed",
     })) || [];
 
+  const productLabels: TableThreeLabels = {
+    name: "Product Name",
+    brand: "SKU",
+    price: "Sale Price",
+    category: "Stock Quantity",
+    status: "Stock Status",
+  };
+
   return (
     <div className="space-y-6">
       {/* Header with Create Button */}
@@ -81,6 +92,7 @@ export default function ProductsPage() {
 
       {/* The Table Component */}
       <TableThree
+        labels={productLabels}
         data={mappedData}
         onEdit={handleEdit}
         onDelete={handleDelete}

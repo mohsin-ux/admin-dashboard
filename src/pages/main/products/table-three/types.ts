@@ -16,10 +16,19 @@ export interface Transaction {
   status: TransactionStatus;
 }
 
+export interface TableThreeLabels {
+  name: string;
+  brand: string;
+  price: string;
+  category: string;
+  status: string;
+}
+
 export interface TableThreeProps {
   data?: Transaction[];
   className?: string;
   itemsPerPage?: number;
+  labels: TableThreeLabels;
   onEdit?: (transaction: Transaction) => void;
   onDelete?: (transaction: Transaction) => void;
 }
@@ -27,6 +36,7 @@ export interface TableThreeProps {
 export interface TransactionTableProps {
   table: Table<typeof tableThreeFeatures, Transaction>;
   className?: string;
+  labels: TableThreeLabels;
   onEdit?: (transaction: Transaction) => void;
   onDelete?: (transaction: Transaction) => void;
 }

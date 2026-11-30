@@ -76,23 +76,27 @@ export default function TransactionRow({
       </TableCell>
       <TableCell className="min-w-16 py-3 pe-5 text-end whitespace-nowrap sm:pe-6">
         <div className="flex items-center justify-end gap-1">
-          <Button
-            size="icon-sm"
-            variant="ghost"
-            aria-label="Edit product"
-            onClick={() => onEdit?.(transaction)}
-          >
-            <PencilIcon className="size-4" />
-          </Button>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-            aria-label="Delete product"
-            className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
-            onClick={() => onDelete?.(transaction)}
-          >
-            <TrashBinIcon className="size-4" />
-          </Button>
+          {onEdit && (
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              aria-label="Edit product"
+              onClick={() => onEdit(transaction)}
+            >
+              <PencilIcon className="size-4" />
+            </Button>
+          )}
+          {onDelete && (
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              aria-label="Delete product"
+              className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
+              onClick={() => onDelete(transaction)}
+            >
+              <TrashBinIcon className="size-4" />
+            </Button>
+          )}
         </div>
       </TableCell>
     </TableRow>
