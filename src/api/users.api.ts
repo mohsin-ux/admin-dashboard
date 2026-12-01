@@ -10,6 +10,13 @@ export const userApi = {
     const { data } = await api.post("/users/employees", payload);
     return data.data || data;
   },
+  update: async (
+    id: string,
+    payload: Partial<CreateUserPayload>,
+  ): Promise<StoreUser> => {
+    const { data } = await api.patch(`/users/${id}`, payload);
+    return data.data || data;
+  },
   remove: async (id: string): Promise<void> => {
     await api.delete(`/users/${id}`);
   },

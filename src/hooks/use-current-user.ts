@@ -16,8 +16,7 @@ export function useCurrentUser() {
       return userData;
     },
     // Only run if we don't already have a user in Zustand
-    enabled: user !== null,
     retry: false,
-    staleTime: Infinity,
+    staleTime: 0,
   });
 }

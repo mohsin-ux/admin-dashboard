@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { userApi } from "@/api/users.api";
 import DataTable from "@/components/shared/data-table";
 import type {
@@ -8,14 +8,16 @@ import type {
 } from "@/components/shared/data-table/types";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "@/icons";
-import { UserFormModal } from "./components/user-form-modal";
 import { useAuthStore } from "@/store/auth-store";
-import { Navigate } from "react-router";
+import type { StoreUser } from "@/types/user.types";
+import { DeleteUserDialog } from "./components/delete-user-dialog";
+import { UserFormModal } from "./components/user-form-modal";
 
 export default function UsersPage() {
   const user = useAuthStore((state) => state.user);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const queryClient = useQueryClient();
+  const [editingUser, setEditingUser] = useState<StoreUser | null>(null);
+  const [deletingUser, setDeletingUser] = useState<StoreUser | null>(null);
 
   // Role Protection: Kick non-admins out
   // if (user?.role !== "ADMIN") {
@@ -27,12 +29,20 @@ export default function UsersPage() {
     queryFn: userApi.list,
   });
 
-  const deleteMutation = useMutation({
-    mutationFn: userApi.remove,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["users"] });
-    },
-  });
+  const findUser = (row: DataTableRow) =>
+    users?.find((u) => u.id === String(row.id));
+
+  const handleEdit = (row: DataTableRow) => {
+    const target = findUser(row);
+    if (!target) return;
+    setEditingUser(target);
+    setIsModalOpen(true);
+  };
+
+  const handleDelete = (row: DataTableRow) => {
+    const target = findUser(row);
+    if (target) setDeletingUser(target);
+  };
 
   if (isLoading)
     return <div className="p-6 text-gray-500">Loading users...</div>;
@@ -69,16 +79,36 @@ export default function UsersPage() {
             Manage your store staff
           </p>
         </div>
-        <Button size="sm" onClick={() => setIsModalOpen(true)}>
+        <Button
+          size="sm"
+          onClick={() => {
+            setEditingUser(null);
+            setIsModalOpen(true);
+          }}
+        >
           <PlusIcon className="mr-2 size-4" /> Add Employee
         </Button>
       </div>
 
-      <DataTable data={mappedData} labels={userLabels} />
+      <DataTable
+        data={mappedData}
+        labels={userLabels}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+      />
 
       <UserFormModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        user={editingUser}
+        onClose={() => {
+          setIsModalOpen(false);
+          setEditingUser(null);
+        }}
+      />
+
+      <DeleteUserDialog
+        user={deletingUser}
+        onClose={() => setDeletingUser(null)}
       />
     </div>
   );

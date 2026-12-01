@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { userApi } from "@/api/users.api";
 import { Button } from "@/components/ui/button";
@@ -11,14 +11,17 @@ import "react-phone-number-input/style.css";
 import PhoneInput from "react-phone-number-input";
 import { GlobeIcon } from "@/icons/globe";
 import ErrorAlert from "@/pages/others/ui-elements/alerts/components/error-alert";
+import type { CreateUserPayload, StoreUser } from "@/types/user.types";
 
 interface UserFormModalProps {
   isOpen: boolean;
   onClose: () => void;
+  user?: StoreUser | null;
 }
 
-export function UserFormModal({ isOpen, onClose }: UserFormModalProps) {
+export function UserFormModal({ isOpen, onClose, user }: UserFormModalProps) {
   const queryClient = useQueryClient();
+  const isEditing = Boolean(user);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,21 +29,33 @@ export function UserFormModal({ isOpen, onClose }: UserFormModalProps) {
   const [roleName, setRoleName] = useState("SALESMAN"); // Default role
   const [apiError, setApiError] = useState<string | null>(null);
 
-  const createMutation = useMutation({
-    mutationFn: userApi.create,
+  useEffect(() => {
+    if (!isOpen) return;
+    setName(user?.name ?? "");
+    setEmail(user?.email ?? "");
+    setPassword("");
+    setPhone(user?.phone ?? "");
+    setRoleName(user?.role?.name ?? "SALESMAN");
+    setApiError(null);
+  }, [isOpen, user]);
+
+  const saveMutation = useMutation({
+    mutationFn: (payload: CreateUserPayload) =>
+      user ? userApi.update(user.id, payload) : userApi.create(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["users"] });
-      toast.success("Employee created successfully");
+      toast.success(
+        isEditing
+          ? "Employee updated successfully"
+          : "Employee created successfully",
+      );
       onClose();
-      setName("");
-      setEmail("");
-      setPassword("");
-      setPhone("");
-      setRoleName("SALESMAN");
-      setApiError(null);
     },
     onError: (error: unknown) => {
-      const message = getApiErrorMessage(error, "Failed to create employee");
+      const message = getApiErrorMessage(
+        error,
+        `Failed to ${isEditing ? "update" : "create"} employee`,
+      );
       toast.error(message);
       setApiError(message);
     },
@@ -49,7 +64,23 @@ export function UserFormModal({ isOpen, onClose }: UserFormModalProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setApiError(null);
-    createMutation.mutate({ name, email, password, phone, roleName });
+
+    const payload: CreateUserPayload = {
+      name,
+      email,
+      phone: phone || undefined,
+      roleName,
+    };
+
+    // Only send the password when one was typed (required on create, optional on edit).
+    if (password.trim()) {
+      payload.password = password.trim();
+    } else if (!isEditing) {
+      setApiError("Password is required");
+      return;
+    }
+
+    saveMutation.mutate(payload);
   };
 
   if (!isOpen) return null;
@@ -58,12 +89,19 @@ export function UserFormModal({ isOpen, onClose }: UserFormModalProps) {
     <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 p-4">
       <div className="w-full max-w-[500px] rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-800">
         <h2 className="mb-4 text-xl font-semibold text-gray-800 dark:text-white/90">
-          Add New Employee
+          {isEditing ? "Edit Employee" : "Add New Employee"}
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {apiError && (
-            <ErrorAlert title="Failed to Add Employee" message={apiError} />
+            <ErrorAlert
+              title={
+                isEditing
+                  ? "Failed to Update Employee"
+                  : "Failed to Add Employee"
+              }
+              message={apiError}
+            />
           )}
           <Field>
             <FieldLabel className="mb-1.5 block">Full Name</FieldLabel>
@@ -83,19 +121,22 @@ export function UserFormModal({ isOpen, onClose }: UserFormModalProps) {
             />
           </Field>
           <Field>
-            <FieldLabel className="mb-1.5 block">Password</FieldLabel>
+            <FieldLabel className="mb-1.5 block">
+              Password {isEditing ? "(leave blank to keep current)" : ""}
+            </FieldLabel>
             <Input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              required
+              placeholder={isEditing ? "••••••••" : undefined}
+              required={!isEditing}
             />
           </Field>
           <Field>
             <FieldLabel className="mb-1.5 block">Phone (Optional)</FieldLabel>
             <PhoneInput
               placeholder="Enter phone number"
-              value={phone}
+              value={phone || undefined}
               onChange={(value) => setPhone(value ?? "")}
               internationalIcon={GlobeIcon}
             />
@@ -116,8 +157,12 @@ export function UserFormModal({ isOpen, onClose }: UserFormModalProps) {
             <Button variant="outline" type="button" onClick={onClose}>
               Cancel
             </Button>
-            <Button type="submit" disabled={createMutation.isPending}>
-              {createMutation.isPending ? "Saving..." : "Save Employee"}
+            <Button type="submit" disabled={saveMutation.isPending}>
+              {saveMutation.isPending
+                ? "Saving..."
+                : isEditing
+                  ? "Save Changes"
+                  : "Save Employee"}
             </Button>
           </div>
         </form>

@@ -94,11 +94,11 @@ export default function AppSidebar() {
         </nav>
       </SidebarContent>
 
-      {showContent && (
+      {/* {showContent && (
         <SidebarFooter className="p-0 px-5 pt-1 pb-4">
           <SidebarWidget />
         </SidebarFooter>
-      )}
+      )} */}
     </Sidebar>
   );
 }

@@ -49,7 +49,12 @@ export default function UserDropdown() {
     onSettled: async () => {
       await queryClient.cancelQueries();
       clearUser();
-      queryClient.clear();
+      queryClient.setQueryData(["current-user"], null);
+      // Clear other queries (like products) but keep the current-user as null
+      queryClient.removeQueries({ queryKey: ["products"] });
+      queryClient.removeQueries({ queryKey: ["sales"] });
+      queryClient.removeQueries({ queryKey: ["users"] });
+      queryClient.removeQueries({ queryKey: ["dashboard-summary"] });
       navigate("/signin", { replace: true });
     },
   });
