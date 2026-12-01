@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { getApiErrorMessage } from "@/api/api";
 import { productApi } from "@/api/products.api";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,9 +32,7 @@ export function DeleteProductDialog({
       onClose();
     },
     onError: (error: unknown) => {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to delete product",
-      );
+      toast.error(getApiErrorMessage(error, "Failed to delete product"));
     },
   });
 

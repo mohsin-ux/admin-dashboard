@@ -1,5 +1,10 @@
 import axios from "axios";
 
+export interface ApiErrorResponse {
+  message?: string;
+  errors?: Record<string, string[]>;
+}
+
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL ?? "http://localhost:4000",
   headers: { "Content-Type": "application/json" },
@@ -36,4 +41,22 @@ api.interceptors.response.use(
       return Promise.reject(error);
     }
   },
+  
 );
+
+export function getApiErrorMessage(
+  error: unknown,
+  fallback = "Something went wrong. Please try again.",
+): string {
+  if (axios.isAxiosError(error)) {
+    const data = error.response?.data as ApiErrorResponse | undefined;
+    if (data?.message) {
+      return data.message;
+    }
+    const firstFieldError = Object.values(data?.errors ?? {})[0]?.[0];
+    if (firstFieldError) {
+      return firstFieldError;
+    }
+  }
+  return fallback;
+}

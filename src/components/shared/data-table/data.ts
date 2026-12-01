@@ -1,6 +1,6 @@
-import type { Transaction } from "./types";
+import type { DataTableRow } from "./types";
 
-export const latestTransactionsData: Transaction[] = [
+export const dataTableDemoData: DataTableRow[] = [
   {
     id: 1,
     name: "Bought PYPL",

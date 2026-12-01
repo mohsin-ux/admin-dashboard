@@ -1,0 +1,16 @@
+import { api } from "./api";
+import { type StoreUser, type CreateUserPayload } from "@/types/user.types";
+
+export const userApi = {
+  list: async (): Promise<StoreUser[]> => {
+    const { data } = await api.get("/users");
+    return data.data || data;
+  },
+  create: async (payload: CreateUserPayload): Promise<StoreUser> => {
+    const { data } = await api.post("/users/employees", payload);
+    return data.data || data;
+  },
+  remove: async (id: string): Promise<void> => {
+    await api.delete(`/users/${id}`);
+  },
+};

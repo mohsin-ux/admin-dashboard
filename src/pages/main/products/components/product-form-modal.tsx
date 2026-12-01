@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { getApiErrorMessage } from "@/api/api";
 import { productApi } from "@/api/products.api";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import ErrorAlert from "@/pages/others/ui-elements/alerts/components/error-alert";
 import type { CreateProductPayload, Product } from "@/types/product.types";
 import { toast } from "sonner";
 
@@ -31,6 +33,7 @@ export function ProductFormModal({
   const [sku, setSku] = useState("");
   const [salePrice, setSalePrice] = useState("");
   const [stockQuantity, setStockQuantity] = useState("");
+  const [apiError, setApiError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -38,6 +41,7 @@ export function ProductFormModal({
     setSku(product?.sku ?? "");
     setSalePrice(product ? String(product.salePrice) : "");
     setStockQuantity(product ? String(product.stockQuantity) : "");
+    setApiError(null);
   }, [isOpen, product]);
 
   const saveMutation = useMutation({
@@ -55,16 +59,18 @@ export function ProductFormModal({
       onClose();
     },
     onError: (error: unknown) => {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : `Failed to ${isEditing ? "update" : "create"} product`,
+      const message = getApiErrorMessage(
+        error,
+        `Failed to ${isEditing ? "update" : "create"} product`,
       );
+      toast.error(message);
+      setApiError(message);
     },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setApiError(null);
     saveMutation.mutate({
       name,
       sku: sku || undefined,
@@ -88,6 +94,14 @@ export function ProductFormModal({
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {apiError && (
+            <ErrorAlert
+              title={
+                isEditing ? "Failed to Update Product" : "Failed to Add Product"
+              }
+              message={apiError}
+            />
+          )}
           <div>
             <Label className="mb-2">Product Name</Label>
             <Input

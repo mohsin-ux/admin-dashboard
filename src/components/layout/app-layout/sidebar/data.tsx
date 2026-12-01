@@ -35,6 +35,11 @@ export const navItems: NavItem[] = [
     path: "/sales",
   },
   {
+    icon: <UserCircleIcon className="size-6" />,
+    key: "users",
+    path: "/users",
+  },
+  {
     icon: <ListIcon className="size-6" />,
     key: "forms",
     path: "/form-elements",

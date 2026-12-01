@@ -4,20 +4,24 @@ import { type PaginationState, useTable } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
 import CardFooter from "./card-footer";
 import CardHeader from "./card-header";
-import { latestTransactionsData } from "./data";
-import TransactionTable from "./transaction-table";
-import type { TableThreeProps, Transaction } from "./types";
+import { dataTableDemoData } from "./data";
+import DataTableContent from "./table-content";
+import type { DataTableProps, DataTableRow } from "./types";
 import {
-  tableThreeColumns,
-  tableThreeFeatures,
-  tableThreeGlobalFilterFn,
+  dataTableColumns,
+  dataTableFeatures,
+  dataTableGlobalFilterFn,
 } from "./utils";
 
-export default function TableThree({
-  data = latestTransactionsData,
+export default function DataTable({
+  data = dataTableDemoData,
   className,
-  itemsPerPage = 7,
-}: TableThreeProps = {}) {
+  itemsPerPage = 10,
+  labels,
+  title = "Latest Transactions",
+  onEdit,
+  onDelete,
+}: DataTableProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
@@ -25,16 +29,16 @@ export default function TableThree({
   });
 
   const table = useTable({
-    features: tableThreeFeatures,
+    features: dataTableFeatures,
     data,
-    columns: tableThreeColumns,
-    getRowId: (row: Transaction) => String(row.id),
+    columns: dataTableColumns,
+    getRowId: (row: DataTableRow) => String(row.id),
     state: {
       globalFilter: searchQuery,
       pagination,
     },
     onPaginationChange: setPagination,
-    globalFilterFn: tableThreeGlobalFilterFn,
+    globalFilterFn: dataTableGlobalFilterFn,
   });
 
   const totalPages = Math.max(1, table.getPageCount());
@@ -77,12 +81,18 @@ export default function TableThree({
       )}
     >
       <CardHeader
+        title={title}
         searchQuery={searchQuery}
         onSearchChange={handleSearchChange}
       />
 
       <CardContent className="p-0">
-        <TransactionTable table={table} />
+        <DataTableContent
+          table={table}
+          labels={labels}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
       </CardContent>
 
       <CardFooter

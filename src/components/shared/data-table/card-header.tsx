@@ -9,12 +9,14 @@ import { CalendarIcon, SearchIcon } from "@/icons";
 import { cn } from "@/utils";
 
 export interface CardHeaderProps {
+  title?: string;
   searchQuery?: string;
   onSearchChange?: (value: string) => void;
   className?: string;
 }
 
 export default function CardHeader({
+  title = "Latest Transactions",
   searchQuery = "",
   onSearchChange,
   className,
@@ -28,7 +30,7 @@ export default function CardHeader({
     >
       <div>
         <CardTitle className="text-lg font-semibold text-gray-800 dark:text-white/90">
-          Latest Transactions
+          {title}
         </CardTitle>
       </div>
 

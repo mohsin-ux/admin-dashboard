@@ -1,10 +1,10 @@
 import { ComponentCard } from "@/components/shared/component-card";
+import DataTable from "@/components/shared/data-table";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { PageMeta } from "@/components/shared/page-meta";
 import TableFive from "./table-five";
 import TableFour from "./table-four";
 import TableOne from "./table-one";
-import TableThree from "./table-three";
 import TableTwo from "./table-two";
 
 export default function BasicTablesPage() {
@@ -23,7 +23,16 @@ export default function BasicTablesPage() {
           <TableTwo />
         </ComponentCard>
         <ComponentCard title="Basic Table 3">
-          <TableThree />
+          <DataTable
+            labels={{
+              name: "Product Name",
+              brand: "SKU",
+              date: "Date",
+              price: "Sale Price",
+              category: "Stock Quantity",
+              status: "Stock Status",
+            }}
+          />
         </ComponentCard>
         <ComponentCard title="Basic Table 4">
           <TableFour />

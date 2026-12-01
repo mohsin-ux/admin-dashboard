@@ -1,24 +1,17 @@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { OctagonAlertIcon } from "@/icons";
-import { Link } from "react-router";
 
-export default function ErrorAlert({title, message}: any) {
+interface ErrorAlertProps {
+  title?: string;
+  message?: string;
+}
+
+export default function ErrorAlert({
+  title = "Error",
+  message = "Something went wrong. Please try again.",
+}: ErrorAlertProps) {
   return (
     <div className="space-y-4">
-      {/* <Alert variant="destructive" className="p-4">
-        <OctagonAlertIcon className="size-5" />
-        <AlertTitle>Error Message</AlertTitle>
-        <AlertDescription>
-          <p>Be cautious when performing this action.</p>
-          <Link
-            to="/"
-            className="mt-3 inline-block text-sm font-medium text-gray-500 underline dark:text-gray-400"
-          >
-            Learn more
-          </Link>
-        </AlertDescription>
-      </Alert> */}
-
       <Alert variant="destructive" className="p-4">
         <OctagonAlertIcon className="size-5" />
         <AlertTitle>{title}</AlertTitle>

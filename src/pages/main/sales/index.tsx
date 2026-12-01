@@ -1,7 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { saleApi } from "@/api/sales.api";
-import TableThree from "@/pages/main/products/table-three";
-import { type Transaction } from "@/pages/main/products/table-three/types";
+import DataTable from "@/components/shared/data-table";
+import {
+  type DataTableLabels,
+  type DataTableRow,
+} from "@/components/shared/data-table/types";
 
 export default function SalesPage() {
   const {
@@ -19,8 +22,8 @@ export default function SalesPage() {
     return <div className="p-6 text-red-500">Failed to load sales.</div>;
 
   // Map real DB data to the Table's expected shape
-  const mappedData: Transaction[] =
-    sales?.map((sale): Transaction => ({
+  const mappedData: DataTableRow[] =
+    sales?.map((sale): DataTableRow => ({
       id: sale.id,
       name: `Sale #${sale.id.slice(-6).toUpperCase()}`, // Shortened ID for display
       brand: sale.userId.slice(-6).toUpperCase(), // Cashier ID (shortened)
@@ -30,9 +33,10 @@ export default function SalesPage() {
       status: "Success", // Sales are always successful (they are already in the DB)
     })) || [];
 
-  const salesLabels = {
+  const salesLabels: DataTableLabels = {
     name: "Sale",
     brand: "Cashier",
+    date: "Date",
     price: "Amount",
     category: "Items",
     status: "Status",
@@ -52,7 +56,7 @@ export default function SalesPage() {
       </div>
 
       {/* Reusing the products table with sales-specific labels */}
-      <TableThree data={mappedData} labels={salesLabels} />
+      <DataTable data={mappedData} labels={salesLabels} />
     </div>
   );
 }

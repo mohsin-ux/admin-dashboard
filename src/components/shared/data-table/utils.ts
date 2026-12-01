@@ -9,9 +9,9 @@ import {
   rowPaginationFeature,
   tableFeatures,
 } from "@tanstack/react-table";
-import type { Transaction } from "./types";
+import type { DataTableRow } from "./types";
 
-export const tableThreeFeatures = tableFeatures({
+export const dataTableFeatures = tableFeatures({
   columnFilteringFeature,
   globalFilteringFeature,
   rowPaginationFeature,
@@ -21,12 +21,12 @@ export const tableThreeFeatures = tableFeatures({
 });
 
 export const columnHelper = createColumnHelper<
-  typeof tableThreeFeatures,
-  Transaction
+  typeof dataTableFeatures,
+  DataTableRow
 >();
 
-export const tableThreeGlobalFilterFn = (
-  row: Row<typeof tableThreeFeatures, Transaction>,
+export const dataTableGlobalFilterFn = (
+  row: Row<typeof dataTableFeatures, DataTableRow>,
   _columnId: string,
   filterValue: unknown,
 ): boolean => {
@@ -43,7 +43,7 @@ export const tableThreeGlobalFilterFn = (
   );
 };
 
-export const tableThreeColumns = columnHelper.columns([
+export const dataTableColumns = columnHelper.columns([
   columnHelper.accessor("name", { id: "name" }),
   columnHelper.accessor("date", { id: "date" }),
   columnHelper.accessor("price", { id: "price" }),

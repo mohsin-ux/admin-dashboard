@@ -979,3 +979,7 @@ pre[class*="language-"].line-numbers {
     min-width: 580px;
   }
 }
+.PhoneInput {
+  --PhoneInputCountrySelectArrow-color: green;
+  --PhoneInputCountrySelectArrow-opacity: 1;
+}

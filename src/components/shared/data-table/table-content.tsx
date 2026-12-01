@@ -8,16 +8,16 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/utils";
 import EmptyState from "./empty-state";
-import TransactionRow from "./transaction-row";
-import type { TransactionTableProps } from "./types";
+import TableRowItem from "./table-row";
+import type { DataTableContentProps } from "./types";
 
-export default function TransactionTable({
+export default function DataTableContent({
   table,
   className,
   labels,
   onEdit,
   onDelete,
-}: TransactionTableProps) {
+}: DataTableContentProps) {
   const rows = table.getRowModel().rows;
 
   return (
@@ -36,6 +36,12 @@ export default function TransactionTable({
               className="h-11 min-w-44 px-4 py-3 text-start text-sm font-normal text-gray-500 dark:text-gray-400"
             >
               {labels.brand}
+            </TableCell>
+            <TableCell
+              isHeader
+              className="h-11 min-w-44 px-4 py-3 text-start text-sm font-normal text-gray-500 dark:text-gray-400"
+            >
+              {labels.date}
             </TableCell>
             <TableCell
               isHeader
@@ -62,7 +68,7 @@ export default function TransactionTable({
         <TableBody className="divide-y divide-gray-100 dark:divide-gray-800">
           {rows.length > 0 ? (
             rows.map((row) => (
-              <TransactionRow
+              <TableRowItem
                 key={row.original.id}
                 transaction={row.original}
                 onEdit={onEdit}

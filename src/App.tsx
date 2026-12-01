@@ -21,6 +21,7 @@ import { Toaster } from "sonner";
 import { AuthLoader } from "@/components/auth/AuthLoader";
 import ProductList from "./pages/main/products";
 import SalesPage from "./pages/main/sales";
+import UsersPage from "./pages/main/users";
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
               <Route index element={<EcommercePage />} />
               <Route path="/products" element={<ProductList />} />
               <Route path="/sales" element={<SalesPage />} />
+              <Route path="/users" element={<UsersPage />} />
 
               {/* Others Page */}
               <Route path="/profile" element={<ProfilePage />} />

@@ -14,12 +14,12 @@ import {
   TrashBinIcon,
 } from "@/icons";
 import { cn } from "@/utils";
-import type { Transaction } from "./types";
+import type { DataTableRow } from "./types";
 
-interface TransactionRowProps {
-  transaction: Transaction;
-  onEdit?: (transaction: Transaction) => void;
-  onDelete?: (transaction: Transaction) => void;
+interface TableRowItemProps {
+  transaction: DataTableRow;
+  onEdit?: (transaction: DataTableRow) => void;
+  onDelete?: (transaction: DataTableRow) => void;
 }
 
 const defaultBrand = {
@@ -27,11 +27,11 @@ const defaultBrand = {
   bgClass: "bg-gray-500 dark:bg-gray-600",
 };
 
-export default function TransactionRow({
+export default function TableRowItem({
   transaction,
   onEdit,
   onDelete,
-}: TransactionRowProps) {
+}: TableRowItemProps) {
   const brand = defaultBrand;
 
   return (
