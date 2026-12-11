@@ -4,8 +4,15 @@ import type { ApexOptions } from "apexcharts";
 import ReactApexChart from "react-apexcharts";
 import CardHeader from "./card-header";
 import MonthlyStats from "./monthly-stats";
+import type { any } from "zod";
 
-export default function MonthlyTarget() {
+export default function MonthlyTarget({
+  salesToday,
+  totalRevenue,
+}: {
+  salesToday: any;
+  totalRevenue: any;
+}) {
   const { theme } = useTheme();
   const t = useTranslations("ecommerce.monthlyTarget");
 
@@ -105,7 +112,7 @@ export default function MonthlyTarget() {
         </div>
       </div>
 
-      <MonthlyStats />
+      <MonthlyStats salesToday={salesToday} />
     </div>
   );
 }

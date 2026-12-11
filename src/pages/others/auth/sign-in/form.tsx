@@ -57,7 +57,7 @@ export default function SignInFormFields() {
       console.log("location", from);
     },
     onError: (error: unknown) => {
-      const message = getApiErrorMessage(error, "Invalid email or password");
+      const message = getApiErrorMessage(error, "Something went wrong");
       toast.error(message);
       setApiError(message);
     },

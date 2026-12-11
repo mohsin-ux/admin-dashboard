@@ -9,6 +9,7 @@ import StatisticsChart from "./components/statistics-chart";
 import { useQuery } from "@tanstack/react-query";
 import { dashboardApi } from "@/api/dashboard.api";
 import { useAuthStore } from "@/store/auth-store";
+import type { any, number } from "zod";
 
 export default function EcommercePage() {
   const user = useAuthStore((state) => state.user);
@@ -45,17 +46,13 @@ export default function EcommercePage() {
       <div className="grid grid-cols-12 gap-4 md:gap-6">
         <div className="col-span-12 space-y-6">
           <EcommerceMetrics summary={summary} />
-
-          {/* <MonthlySalesChart /> */}
         </div>
         <div className="col-span-12 space-y-6 xl:col-span-7">
-          {/* <EcommerceMetrics summary={summary} /> */}
-
           <MonthlySalesChart />
         </div>
 
         <div className="col-span-12 xl:col-span-5">
-          <MonthlyTarget />
+          <MonthlyTarget salesToday={salesToday} totalRevenue={summary?.totalRevenue}/>
         </div>
 
         <div className="col-span-12">

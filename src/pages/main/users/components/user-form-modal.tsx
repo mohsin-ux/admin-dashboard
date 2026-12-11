@@ -4,11 +4,18 @@ import { userApi } from "@/api/users.api";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/api/api";
 
 import "react-phone-number-input/style.css";
 import PhoneInput from "react-phone-number-input";
+import { EyeCloseIcon, EyeIcon } from "@/icons";
 import { GlobeIcon } from "@/icons/globe";
 import ErrorAlert from "@/pages/others/ui-elements/alerts/components/error-alert";
 import type { CreateUserPayload, StoreUser } from "@/types/user.types";
@@ -28,6 +35,7 @@ export function UserFormModal({ isOpen, onClose, user }: UserFormModalProps) {
   const [phone, setPhone] = useState("");
   const [roleName, setRoleName] = useState("SALESMAN"); // Default role
   const [apiError, setApiError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -37,6 +45,7 @@ export function UserFormModal({ isOpen, onClose, user }: UserFormModalProps) {
     setPhone(user?.phone ?? "");
     setRoleName(user?.role?.name ?? "SALESMAN");
     setApiError(null);
+    setShowPassword(false);
   }, [isOpen, user]);
 
   const saveMutation = useMutation({
@@ -124,13 +133,30 @@ export function UserFormModal({ isOpen, onClose, user }: UserFormModalProps) {
             <FieldLabel className="mb-1.5 block">
               Password {isEditing ? "(leave blank to keep current)" : ""}
             </FieldLabel>
-            <Input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={isEditing ? "••••••••" : undefined}
-              required={!isEditing}
-            />
+            <InputGroup>
+              <InputGroupInput
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={isEditing ? "••••••••" : undefined}
+                required={!isEditing}
+              />
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                  type="button"
+                  size="icon-xs"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="text-gray-500 dark:text-gray-400"
+                >
+                  {showPassword ? (
+                    <EyeIcon className="fill-current" />
+                  ) : (
+                    <EyeCloseIcon className="fill-current" />
+                  )}
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
           </Field>
           <Field>
             <FieldLabel className="mb-1.5 block">Phone (Optional)</FieldLabel>

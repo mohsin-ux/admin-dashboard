@@ -25,16 +25,21 @@ function Stat({ label, value, trend }: StatProps) {
   );
 }
 
-export default function MonthlyStats() {
+export default function MonthlyStats({
+  salesToday,
+}: {
+  salesToday: any;
+  // totalRevenue: number;
+}) {
   const t = useTranslations("ecommerce.monthlyTarget");
 
   return (
     <div className="flex items-center justify-center gap-5 px-6 py-3.5 sm:gap-8 sm:py-5">
       <Stat label={t("target")} value="$20K" trend="down" />
       <div className="h-7 w-px bg-gray-200 dark:bg-gray-800" />
-      <Stat label={t("revenue")} value="$70K" trend="up" />
+      <Stat label={t("revenue")} value="Rs. 70K" trend="up" />
       <div className="h-7 w-px bg-gray-200 dark:bg-gray-800" />
-      <Stat label={t("today")} value="$30K" trend="up" />
+      <Stat label={t("today")} value={`Rs. ${salesToday.revenue}`} trend="up" />
     </div>
   );
 }
