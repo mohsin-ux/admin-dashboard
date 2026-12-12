@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
-import { useTranslations } from "@/i18n";
 import { CalendarIcon } from "@/icons";
 import { cn } from "@/utils";
 import flatpickr from "flatpickr";
@@ -15,12 +14,17 @@ interface CardHeaderProps {
 
 const tabs: StatisticTab[] = ["overview", "sales", "revenue"];
 
+const tabLabels: Record<StatisticTab, string> = {
+  overview: "Overview",
+  sales: "Sales",
+  revenue: "Revenue",
+};
+
 export default function CardHeader({
   selectedTab,
   onTabChange,
   onDateRangeChange,
 }: CardHeaderProps) {
-  const t = useTranslations("ecommerce.statistics");
   const datePickerRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -59,10 +63,10 @@ export default function CardHeader({
     <div className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">
-          {t("title")}
+          Statistics
         </h3>
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          {t("subtitle")}
+          Target you've set for each month
         </p>
       </div>
 
@@ -81,7 +85,7 @@ export default function CardHeader({
                   : "text-gray-500 hover:bg-transparent hover:text-gray-900 dark:text-gray-400 dark:hover:bg-transparent dark:hover:text-white",
               )}
             >
-              {t(tab)}
+              {tabLabels[tab]}
             </Button>
           ))}
         </ButtonGroup>
@@ -91,7 +95,7 @@ export default function CardHeader({
           <input
             ref={datePickerRef}
             className="h-9 w-40 cursor-pointer rounded-lg border border-gray-200 bg-white ps-9 pe-3 text-sm font-medium text-gray-700 shadow-theme-xs outline-none hover:bg-gray-50 focus:border-brand-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700/50"
-            placeholder={t("selectDateRange")}
+            placeholder="Select date range"
           />
         </div>
       </div>

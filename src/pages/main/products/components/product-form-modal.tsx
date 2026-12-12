@@ -31,6 +31,7 @@ export function ProductFormModal({
   const isEditing = Boolean(product);
   const [name, setName] = useState("");
   const [sku, setSku] = useState("");
+  const [costPrice, setUnitCost] = useState("");
   const [salePrice, setSalePrice] = useState("");
   const [stockQuantity, setStockQuantity] = useState("");
   const [apiError, setApiError] = useState<string | null>(null);
@@ -39,6 +40,7 @@ export function ProductFormModal({
     if (!isOpen) return;
     setName(product?.name ?? "");
     setSku(product?.sku ?? "");
+    setUnitCost(product ? String(product.costPrice ?? "") : "");
     setSalePrice(product ? String(product.salePrice) : "");
     setStockQuantity(product ? String(product.stockQuantity) : "");
     setApiError(null);
@@ -74,6 +76,7 @@ export function ProductFormModal({
     saveMutation.mutate({
       name,
       sku: sku || undefined,
+      costPrice: Number(costPrice),
       salePrice: Number(salePrice),
       stockQuantity: Number(stockQuantity),
     });
@@ -120,7 +123,17 @@ export function ProductFormModal({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-3 gap-4">
+            <div>
+              <Label className="mb-2">Unit Cost</Label>
+              <Input
+                type="number"
+                step="0.01"
+                value={costPrice}
+                onChange={(e) => setUnitCost(e.target.value)}
+                required
+              />
+            </div>
             <div>
               <Label className="mb-2">Sale Price</Label>
               <Input

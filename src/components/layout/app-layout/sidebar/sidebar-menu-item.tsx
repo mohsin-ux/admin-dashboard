@@ -4,14 +4,12 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { SidebarMenuItem as UiSidebarMenuItem } from "@/components/ui/sidebar";
-import { useTranslations } from "@/i18n";
 import { ChevronDownIcon } from "@/icons";
 import { cn } from "@/utils";
 import { Link } from "react-router";
 import SidebarSubmenuItem from "./sidebar-submenu-item";
 import type { NavItem } from "./types";
 import { capitalize } from "@/utils/helpers";
-
 
 interface SidebarMenuItemProps {
   nav: NavItem;
@@ -28,8 +26,6 @@ export default function SidebarMenuItem({
   pathname,
   onToggle,
 }: SidebarMenuItemProps) {
-  const t = useTranslations("sidebar");
-
   const hasSubItems = Boolean(nav.subItems?.length);
   const hasActiveChild = Boolean(
     nav.subItems?.some(
@@ -76,7 +72,7 @@ export default function SidebarMenuItem({
                     : "menu-dropdown-badge-inactive",
                 )}
               >
-                {t("badges.new")}
+                new
               </span>
             )}
             {showContent && (

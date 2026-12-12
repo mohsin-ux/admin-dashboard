@@ -1,8 +1,6 @@
 "use client";
 
 import { useTheme } from "@/contexts";
-import { isRtl } from "@/i18n/languages";
-import type { Locale } from "@/i18n/routing";
 import type {
   DateSelectInfo,
   DayCellInfo,
@@ -19,7 +17,6 @@ import interactionPlugin from "@fullcalendar/react/interaction";
 import multiMonthPlugin from "@fullcalendar/react/multimonth";
 import themePlugin from "@fullcalendar/react/themes/classic";
 import timeGridPlugin from "@fullcalendar/react/timegrid";
-import { useLocale } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 import CalendarEventItem from "./event-item";
 import CalendarEventModal from "./event-modal";
@@ -55,8 +52,8 @@ const INITIAL_EVENTS: CalendarEvent[] = [
 ];
 
 export default function Calendar() {
-  const locale = useLocale();
-  const isRtlLayout = isRtl(locale as Locale);
+  const locale = "en";
+  const isRtlLayout = false;
   const { theme } = useTheme();
 
   const [events, setEvents] = useState<CalendarEvent[]>(INITIAL_EVENTS);

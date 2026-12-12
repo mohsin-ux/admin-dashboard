@@ -1,4 +1,3 @@
-import { useTranslations } from "@/i18n";
 import { ArrowDownIcon, ArrowUpIcon } from "@/icons";
 
 interface StatProps {
@@ -31,15 +30,13 @@ export default function MonthlyStats({
   salesToday: any;
   // totalRevenue: number;
 }) {
-  const t = useTranslations("ecommerce.monthlyTarget");
-
   return (
     <div className="flex items-center justify-center gap-5 px-6 py-3.5 sm:gap-8 sm:py-5">
-      <Stat label={t("target")} value="$20K" trend="down" />
+      <Stat label="Target" value="$20K" trend="down" />
       <div className="h-7 w-px bg-gray-200 dark:bg-gray-800" />
-      <Stat label={t("revenue")} value="Rs. 70K" trend="up" />
+      <Stat label="Revenue" value="Rs. 70K" trend="up" />
       <div className="h-7 w-px bg-gray-200 dark:bg-gray-800" />
-      <Stat label={t("today")} value={`Rs. ${salesToday.revenue}`} trend="up" />
+      <Stat label="Today" value={`Rs. ${salesToday.revenue}`} trend="up" />
     </div>
   );
 }

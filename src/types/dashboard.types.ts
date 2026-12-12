@@ -28,3 +28,19 @@ export interface TopProduct {
   quantitySold: number;
   revenue: string;
 }
+
+export type ReportGranularity = "day" | "month";
+
+export interface DashboardReportPoint {
+  period: string;
+  revenue: number;
+  itemsSold: number;
+  profit: number;
+  salesCount: number;
+}
+
+export interface DashboardReportParams {
+  granularity?: ReportGranularity;
+  from?: string;
+  to?: string;
+}

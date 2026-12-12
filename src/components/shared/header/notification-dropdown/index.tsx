@@ -13,7 +13,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useTranslations } from "@/i18n";
 import { BellIcon, DotIcon, XIcon } from "@/icons";
 import { cn, getInitials } from "@/utils";
 import { Fragment, useState } from "react";
@@ -21,7 +20,6 @@ import { Link } from "react-router";
 import { notifications } from "./data";
 
 export default function NotificationDropdown() {
-  const t = useTranslations("header.notifications");
   const [isOpen, setIsOpen] = useState(false);
   const [notifying, setNotifying] = useState(true);
 
@@ -62,7 +60,7 @@ export default function NotificationDropdown() {
       >
         <div className="flex items-center justify-between pb-3">
           <h5 className="text-title-sm font-semibold text-gray-800 dark:text-gray-200">
-            {t("title")}
+            Notification
           </h5>
           <Button
             variant="ghost"
@@ -92,15 +90,19 @@ export default function NotificationDropdown() {
                       <span className="font-medium text-gray-800 dark:text-white/90">
                         {item.name}
                       </span>{" "}
-                      <span>{t(item.actionKey)}</span>{" "}
+                      <span>requests permission to change</span>{" "}
                       <span className="font-medium text-gray-800 dark:text-white/90">
                         {item.project}
                       </span>
                     </span>
                     <span className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                      <span>{t("project")}</span>
+                      <span>Project</span>
                       <DotIcon className="size-2 text-gray-400 dark:text-gray-500" />
-                      <span>{t(item.timeKey, { count: item.timeCount })}</span>
+                      <span>
+                        {item.timeKey === "hrAgo"
+                          ? `${item.timeCount} hr ago`
+                          : `${item.timeCount} min ago`}
+                      </span>
                     </span>
                   </span>
                 </DropdownMenuItem>
@@ -118,7 +120,7 @@ export default function NotificationDropdown() {
           className="mt-3 w-full"
           onClick={() => setIsOpen(false)}
         >
-          {t("viewAll")}
+          View All Notifications
         </Button>
       </DropdownMenuContent>
     </DropdownMenu>

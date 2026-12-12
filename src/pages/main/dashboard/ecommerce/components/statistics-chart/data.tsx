@@ -25,7 +25,6 @@ export const revenueData = [
 
 export const getStatisticsSeries = (
   tab: StatisticTab,
-  t: (key: "sales" | "revenue") => string,
   dateRangeFactor: number = 1,
 ) => {
   const scaledSales = salesData.map((val) => Math.round(val * dateRangeFactor));
@@ -37,14 +36,14 @@ export const getStatisticsSeries = (
     case "sales":
       return [
         {
-          name: t("sales"),
+          name: "Sales",
           data: scaledSales,
         },
       ];
     case "revenue":
       return [
         {
-          name: t("revenue"),
+          name: "Revenue",
           data: scaledRevenue,
         },
       ];
@@ -52,11 +51,11 @@ export const getStatisticsSeries = (
     default:
       return [
         {
-          name: t("sales"),
+          name: "Sales",
           data: scaledSales,
         },
         {
-          name: t("revenue"),
+          name: "Revenue",
           data: scaledRevenue,
         },
       ];

@@ -1,9 +1,6 @@
-import { useTranslations } from "@/i18n";
 import { demographicData } from "./data";
 
 export default function CountryList() {
-  const t = useTranslations("ecommerce.demographic");
-
   // Only display the top 2 countries in the list
   const topCountries = demographicData.slice(0, 3);
 
@@ -15,16 +12,16 @@ export default function CountryList() {
             <div className="relative size-8 shrink-0 overflow-hidden rounded-lg">
               <img
                 src={country.flag}
-                alt={t(country.nameKey)}
+                alt={country.name}
                 className="h-8 w-8 object-cover"
               />
             </div>
             <div>
               <p className="text-sm font-semibold text-gray-800 dark:text-white/90">
-                {t(country.nameKey)}
+                {country.name}
               </p>
               <span className="block text-xs font-normal text-gray-500 dark:text-gray-400">
-                {t("customers", { count: country.customerCount })}
+                {country.customerCount} Customers
               </span>
             </div>
           </div>

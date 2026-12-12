@@ -1,15 +1,11 @@
-import { useTranslations } from "@/i18n";
-
 export default function SidebarWidget() {
-  const t = useTranslations("sidebar.widget");
-
   return (
     <div className="mx-auto rounded-2xl bg-gray-50 px-4 py-5 text-center dark:bg-white/3">
       <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">
-        {t("title")}
+        #1 Tailwind CSS Dashboard
       </h3>
       <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
-        {t("description")}
+        Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.
       </p>
       <a
         href="https://tailadmin.com/pricing"
@@ -17,7 +13,7 @@ export default function SidebarWidget() {
         rel="nofollow"
         className="flex items-center justify-center rounded-lg bg-brand-500 p-3 text-sm font-medium text-white hover:bg-brand-600"
       >
-        {t("purchasePlan")}
+        Purchase Plan
       </a>
     </div>
   );

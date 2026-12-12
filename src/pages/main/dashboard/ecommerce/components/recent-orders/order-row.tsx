@@ -1,15 +1,21 @@
 import { Badge } from "@/components/ui/badge";
 import { TableCell, TableRow } from "@/components/ui/table";
-import { useTranslations } from "@/i18n";
+import { capitalize } from "@/utils/helpers";
 import type { Product } from "./types";
 
 export interface OrderRowProps {
   order: Product;
 }
 
-export default function OrderRow({ order }: OrderRowProps) {
-  const t = useTranslations("ecommerce.recentOrders");
+const categoryLabels: Record<string, string> = {
+  laptop: "Laptop",
+  watch: "Watch",
+  smartphone: "SmartPhone",
+  electronics: "Electronics",
+  accessories: "Accessories",
+};
 
+export default function OrderRow({ order }: OrderRowProps) {
   return (
     <TableRow>
       <TableCell className="py-3">
@@ -26,13 +32,13 @@ export default function OrderRow({ order }: OrderRowProps) {
               {order.name}
             </p>
             <span className="text-xs text-gray-500 dark:text-gray-400">
-              {t("variants", { count: order.variants })}
+              {order.variants} {order.variants === 1 ? "Variant" : "Variants"}
             </span>
           </div>
         </div>
       </TableCell>
       <TableCell className="py-3 text-sm text-gray-500 dark:text-gray-400">
-        {t(`categories.${order.category}`)}
+        {categoryLabels[order.category] ?? capitalize(order.category)}
       </TableCell>
       <TableCell className="py-3 text-sm text-gray-500 dark:text-gray-400">
         {order.price}
@@ -48,7 +54,7 @@ export default function OrderRow({ order }: OrderRowProps) {
                 : "error"
           }
         >
-          {t(`statuses.${order.status}`)}
+          {capitalize(order.status)}
         </Badge>
       </TableCell>
     </TableRow>

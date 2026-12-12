@@ -1,9 +1,7 @@
-import { useTranslations } from "@/i18n";
 import { cn } from "@/utils";
 import { Link } from "react-router";
 import type { SubItem } from "./types";
 import { capitalize } from "@/utils/helpers";
-
 
 interface SidebarSubmenuItemProps {
   subItem: SubItem;
@@ -14,8 +12,6 @@ export default function SidebarSubmenuItem({
   subItem,
   isActive,
 }: SidebarSubmenuItemProps) {
-  const t = useTranslations("sidebar");
-
   return (
     <li>
       <Link
@@ -40,7 +36,7 @@ export default function SidebarSubmenuItem({
                   : "menu-dropdown-badge-inactive",
               )}
             >
-              {t("badges.new")}
+              new
             </span>
           )}
           {subItem.pro && (
@@ -52,7 +48,7 @@ export default function SidebarSubmenuItem({
                   : "menu-dropdown-badge-pro-inactive",
               )}
             >
-              {t("badges.pro")}
+              pro
             </span>
           )}
         </span>

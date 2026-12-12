@@ -1,5 +1,4 @@
 import { useTheme } from "@/contexts";
-import { useTranslations } from "@/i18n";
 import type { ApexOptions } from "apexcharts";
 import ReactApexChart from "react-apexcharts";
 import CardHeader from "./card-header";
@@ -14,7 +13,6 @@ export default function MonthlyTarget({
   totalRevenue: any;
 }) {
   const { theme } = useTheme();
-  const t = useTranslations("ecommerce.monthlyTarget");
 
   const series = [75.55];
   const options: ApexOptions = {
@@ -107,7 +105,8 @@ export default function MonthlyTarget({
             </span>
           </div>
           <p className="mx-auto mt-4.5 w-full max-w-95 text-center text-sm text-gray-500 sm:text-base dark:text-gray-400">
-            {t("earned", { amount: "$3287" })}
+            You earn $3287 today, it's higher than last month. Keep up your good
+            work!
           </p>
         </div>
       </div>

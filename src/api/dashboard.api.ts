@@ -1,5 +1,7 @@
 import { api } from "./api";
 import {
+  type DashboardReportParams,
+  type DashboardReportPoint,
   type DashboardSummary,
   type SalesToday,
   type LowStockProduct,
@@ -23,6 +25,12 @@ export const dashboardApi = {
   },
   getTopProducts: async (limit = 5): Promise<TopProduct[]> => {
     const { data } = await api.get(`/dashboard/top-products?limit=${limit}`);
+    return data.data;
+  },
+  getReport: async (
+    params: DashboardReportParams = {},
+  ): Promise<DashboardReportPoint[]> => {
+    const { data } = await api.get("/dashboard/report", { params });
     return data.data;
   },
 };

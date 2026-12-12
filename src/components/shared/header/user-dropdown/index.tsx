@@ -10,9 +10,6 @@ import {
   // DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown";
-import { useChangeLocale, useLocale, useTranslations } from "@/i18n";
-// import { getLanguage, languages } from "@/i18n/languages";
-// import type { Locale } from "@/i18n/routing";
 import {
   // GearIcon,
   // GlobeIcon,
@@ -24,17 +21,14 @@ import {
 import { cn } from "@/utils";
 import { capitalize } from "@/utils/helpers";
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 // ADDED: Imports for Logout
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authApi } from "@/api/auth.api";
 import { useAuthStore } from "@/store/auth-store";
 
 export default function UserDropdown() {
-  const t = useTranslations("userDropdown");
-  // const locale = useLocale() as Locale;
   const navigate = useNavigate(); // <-- Uncommented this
-  // const changeLocale = useChangeLocale();
   // const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -182,7 +176,7 @@ export default function UserDropdown() {
           disabled={logoutMutation.isPending}
         >
           <LogOutIcon />
-          {logoutMutation.isPending ? "Signing out..." : t("signOut")}
+          {logoutMutation.isPending ? "Signing out..." : "Sign out"}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

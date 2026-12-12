@@ -1,14 +1,13 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useTheme } from "@/contexts";
-import { useTranslations } from "@/i18n";
 import type { ApexOptions } from "apexcharts";
 import ReactApexChart from "react-apexcharts";
+import { capitalize } from "@/utils/helpers";
 import CardHeader from "./card-header";
 import { monthKeys, monthlySalesData } from "./data";
 
 export default function MonthlySalesChart() {
   const { theme } = useTheme();
-  const t = useTranslations("ecommerce");
   const options: ApexOptions = {
     colors: ["#465FFF"],
     chart: {
@@ -48,7 +47,7 @@ export default function MonthlySalesChart() {
       show: false,
     },
     xaxis: {
-      categories: monthKeys.map((key) => t(`months.${key}`)),
+      categories: monthKeys.map(capitalize),
       axisBorder: {
         show: false,
       },
@@ -124,7 +123,7 @@ export default function MonthlySalesChart() {
   };
   const series = [
     {
-      name: t("monthlySales.series"),
+      name: "Sales",
       data: [...monthlySalesData],
     },
   ];

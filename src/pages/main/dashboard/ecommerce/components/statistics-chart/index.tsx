@@ -1,8 +1,8 @@
 import { useTheme } from "@/contexts";
-import { useTranslations } from "@/i18n";
 import type { ApexOptions, ApexTooltipCustomOpts } from "apexcharts";
 import { useCallback, useMemo, useState } from "react";
 import ReactApexChart from "react-apexcharts";
+import { capitalize } from "@/utils/helpers";
 import CardHeader from "./card-header";
 import { getStatisticsSeries, monthKeys, type StatisticTab } from "./data";
 
@@ -12,8 +12,6 @@ interface TooltipSeriesItem {
 
 export default function StatisticsChart() {
   const { theme } = useTheme();
-  const t = useTranslations("ecommerce.statistics");
-  const tMonths = useTranslations("ecommerce.months");
 
   const [selectedTab, setSelectedTab] = useState<StatisticTab>("overview");
   const [dateRangeFactor, setDateRangeFactor] = useState<number>(1);
@@ -27,8 +25,8 @@ export default function StatisticsChart() {
   }, []);
 
   const series = useMemo(
-    () => getStatisticsSeries(selectedTab, t, dateRangeFactor),
-    [selectedTab, t, dateRangeFactor],
+    () => getStatisticsSeries(selectedTab, dateRangeFactor),
+    [selectedTab, dateRangeFactor],
   );
 
   const colors = useMemo(() => {
@@ -140,7 +138,7 @@ export default function StatisticsChart() {
     },
     xaxis: {
       type: "category",
-      categories: monthKeys.map((key) => tMonths(key)),
+      categories: monthKeys.map(capitalize),
       axisBorder: {
         show: false,
       },

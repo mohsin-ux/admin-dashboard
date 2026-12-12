@@ -1,10 +1,8 @@
-import { useTranslations } from "@/i18n";
 import { BoxIcon, UsersIcon } from "@/icons";
 import MetricCard from "./metric-card";
 
-export default function EcommerceMetrics({summary}: any) {
-  const t = useTranslations("ecommerce.metrics");
-  const revenue = `Rs. ${summary.totalRevenue}`
+export default function EcommerceMetrics({ summary }: any) {
+  const revenue = `Rs. ${summary.totalRevenue}`;
   const stockValue = `Rs. ${summary.totalStockValue}`;
 
   return (
