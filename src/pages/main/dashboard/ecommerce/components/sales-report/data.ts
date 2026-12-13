@@ -1,12 +1,10 @@
 import {
-  eachDayOfInterval,
   format,
   parseISO,
   startOfMonth,
   subMonths,
 } from "date-fns";
 import type {
-  DashboardReportPoint,
   ReportGranularity,
 } from "@/types/dashboard.types";
 
@@ -23,37 +21,8 @@ export function getDefaultReportRange(granularity: ReportGranularity) {
   return { from: toDateInputValue(from), to: toDateInputValue(today) };
 }
 
-/** Daily reports only include days with sales, so zero-fill for a continuous chart. */
-export function fillDailyReport(
-  points: DashboardReportPoint[],
-  from: string,
-  to: string,
-): DashboardReportPoint[] {
-  const byPeriod = new Map(points.map((point) => [point.period, point]));
 
-  return eachDayOfInterval({ start: parseISO(from), end: parseISO(to) }).map(
-    (date) => {
-      const period = format(date, "yyyy-MM-dd");
-      return (
-        byPeriod.get(period) ?? {
-          period,
-          revenue: 0,
-          itemsSold: 0,
-          profit: 0,
-          salesCount: 0,
-        }
-      );
-    },
-  );
-}
-
-/** API returns newest first; charts need chronological order. */
-export function sortMonthlyReport(
-  points: DashboardReportPoint[],
-): DashboardReportPoint[] {
-  return [...points].sort((a, b) => a.period.localeCompare(b.period));
-}
-
+/** Format the date heading from "2026-12" to "Dec 26" */
 export function formatPeriodLabel(
   period: string,
   granularity: ReportGranularity,

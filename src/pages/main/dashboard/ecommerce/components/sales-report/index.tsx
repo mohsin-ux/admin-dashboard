@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { ApexOptions } from "apexcharts";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import ReactApexChart from "react-apexcharts";
 import { getApiErrorMessage } from "@/api/api";
 import { dashboardApi } from "@/api/dashboard.api";
@@ -11,12 +11,7 @@ import { useTheme } from "@/contexts";
 import ErrorAlert from "@/pages/others/ui-elements/alerts/components/error-alert";
 import type { ReportGranularity } from "@/types/dashboard.types";
 import { cn } from "@/utils";
-import {
-  fillDailyReport,
-  formatPeriodLabel,
-  getDefaultReportRange,
-  sortMonthlyReport,
-} from "./data";
+import { formatPeriodLabel, getDefaultReportRange } from "./data";
 
 const granularities: ReportGranularity[] = ["day", "month"];
 
@@ -46,13 +41,6 @@ export default function SalesReport() {
     enabled: isRangeValid,
   });
 
-  const points = useMemo(() => {
-    if (!data) return [];
-    if (granularity === "month") return sortMonthlyReport(data);
-    if (!range.from || !range.to || !isRangeValid) return data;
-    return fillDailyReport(data, range.from, range.to);
-  }, [data, granularity, range, isRangeValid]);
-
   const formatCurrency = (value: number) =>
     `Rs. ${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)}`;
 
@@ -62,28 +50,51 @@ export default function SalesReport() {
       maximumFractionDigits: 1,
     }).format(value);
 
-  const formatCount = (value: number) =>
-    new Intl.NumberFormat(locale).format(value);
+  const textColor = theme === "dark" ? "#94A3B8" : "#364153";
 
   const options: ApexOptions = {
     colors: ["#465FFF", "#12B76A", "#F79009"],
     chart: {
       fontFamily: "Outfit, sans-serif",
-      type: "line",
+      type: "area",
       height: 320,
       toolbar: { show: false },
       zoom: { enabled: false },
     },
-    stroke: { curve: "smooth", width: [2, 2, 0] },
+    fill: {
+      type: "gradient",
+      gradient: {
+        shade: "dark",
+        type: "vertical",
+        shadeIntensity: 10,
+        inverseColors: true,
+        gradientToColors: ["#465FFF", "#12B76A"],
+        opacityFrom: 0.8,
+        opacityTo: 0.1,
+        stops: [10, 100],
+      },
+    },
+    stroke: { curve: "straight", width: [2, 2, 0] },
+    markers: {
+      size: 0,
+      strokeColors: "#fff",
+      strokeWidth: 2,
+      hover: { size: 6 },
+    },
     dataLabels: { enabled: false },
     legend: {
       show: true,
       position: "top",
       horizontalAlign: "right",
-      labels: { colors: theme === "dark" ? "#94A3B8" : "#364153" },
+      labels: { colors: textColor },
+    },
+    grid: {
+      borderColor: theme === "dark" ? "#1E2640" : "#F3F4F6",
+      xaxis: { lines: { show: true } },
+      yaxis: { lines: { show: true } },
     },
     xaxis: {
-      categories: points.map((point) =>
+      categories: data?.map((point) =>
         formatPeriodLabel(point.period, granularity, locale),
       ),
       axisBorder: { show: false },
@@ -91,41 +102,32 @@ export default function SalesReport() {
       labels: {
         rotate: -45,
         hideOverlappingLabels: true,
-        style: {
-          colors: theme === "dark" ? "#94A3B8" : "#364153",
-          fontFamily: "Outfit, sans-serif",
-        },
+        style: { colors: textColor, fontFamily: "Outfit, sans-serif" },
       },
       tooltip: { enabled: false },
     },
     yaxis: {
+      min: 0,
       labels: {
         formatter: formatCompact,
-        style: {
-          colors: theme === "dark" ? "#94A3B8" : "#364153",
-          fontFamily: "Outfit, sans-serif",
-        },
+        style: { colors: textColor, fontFamily: "Outfit, sans-serif" },
       },
-    },
-    grid: {
-      borderColor: theme === "dark" ? "#1E2640" : "#F3F4F6",
-      strokeDashArray: 0,
     },
     tooltip: {
       shared: true,
       intersect: false,
       y: {
         formatter: (value: number, opts?: { seriesIndex?: number }) =>
-          opts?.seriesIndex === 2 ? formatCount(value) : formatCurrency(value),
+          opts?.seriesIndex === 2 ? String(value) : formatCurrency(value),
       },
     },
     noData: { text: "No sales in this period." },
   };
 
   const series = [
-    { name: "Revenue", data: points.map((point) => point.revenue) },
-    { name: "Profit", data: points.map((point) => point.profit) },
-    // { name: "Sales", data: points.map((point) => point.salesCount) },
+    { name: "Revenue", data: data?.map((point) => point.revenue) ?? [] },
+    { name: "Profit", data: data?.map((point) => point.profit) ?? [] },
+    { name: "Sales", data: data?.map((point) => point.salesCount) ?? [] },
   ];
 
   return (
@@ -203,7 +205,7 @@ export default function SalesReport() {
         <ReactApexChart
           options={options}
           series={series}
-          type="line"
+          type="area"
           height={320}
         />
       )}
