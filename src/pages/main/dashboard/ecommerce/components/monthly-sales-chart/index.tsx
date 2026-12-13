@@ -1,13 +1,29 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useTheme } from "@/contexts";
+import { useQuery } from "@tanstack/react-query";
 import type { ApexOptions } from "apexcharts";
+import { useMemo, useState } from "react";
 import ReactApexChart from "react-apexcharts";
-import { capitalize } from "@/utils/helpers";
+import { dashboardApi } from "@/api/dashboard.api";
+import type { ReportGranularity } from "@/types/dashboard.types";
 import CardHeader from "./card-header";
-import { monthKeys, monthlySalesData } from "./data";
+import { formatPeriodLabel } from "../sales-report/data";
 
 export default function MonthlySalesChart() {
   const { theme } = useTheme();
+  const [granularity, setGranularity] = useState<ReportGranularity>("month");
+
+  const { data = [] } = useQuery({
+    queryKey: ["dashboard-report", granularity],
+    queryFn: () => dashboardApi.getReport({ granularity }),
+  });
+
+  const points = useMemo(
+    () => [...data].sort((a, b) => a.period.localeCompare(b.period)),
+    [data],
+  );
+  const total = points.reduce((sum, point) => sum + point.salesCount, 0);
+
   const options: ApexOptions = {
     colors: ["#465FFF"],
     chart: {
@@ -31,7 +47,7 @@ export default function MonthlySalesChart() {
     },
     dataLabels: {
       enabled: true,
-      formatter: (val: number) => `${(val / 100).toFixed(1)}%`,
+      formatter: (val: number) => (val > 0 ? `${val.toFixed(1)}%` : ""),
       offsetY: -20,
       style: {
         fontSize: "12px",
@@ -47,7 +63,9 @@ export default function MonthlySalesChart() {
       show: false,
     },
     xaxis: {
-      categories: monthKeys.map(capitalize),
+      categories: points.map((point) =>
+        formatPeriodLabel(point.period, granularity, "en"),
+      ),
       axisBorder: {
         show: false,
       },
@@ -65,11 +83,10 @@ export default function MonthlySalesChart() {
       show: false,
     },
     yaxis: {
-      max: 420,
       min: 0,
       tickAmount: 4,
       labels: {
-        show: false,
+        show: true,
       },
     },
     grid: {
@@ -117,20 +134,25 @@ export default function MonthlySalesChart() {
         show: false,
       },
       y: {
-        formatter: (val: number) => `${(val / 100).toFixed(1)}%`,
+        formatter: (val: number) => `${val.toFixed(1)}%`,
       },
     },
   };
   const series = [
     {
-      name: "Sales",
-      data: [...monthlySalesData],
+      name: "Sales %",
+      data: points.map((point) =>
+        total ? Number(((point.salesCount / total) * 100).toFixed(1)) : 0,
+      ),
     },
   ];
 
   return (
     <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-5 dark:border-gray-800 dark:bg-white/3">
-      <CardHeader />
+      <CardHeader
+        granularity={granularity}
+        onGranularityChange={setGranularity}
+      />
 
       <ScrollArea className="max-w-full">
         <div className="min-w-162.5 xl:min-w-full">
