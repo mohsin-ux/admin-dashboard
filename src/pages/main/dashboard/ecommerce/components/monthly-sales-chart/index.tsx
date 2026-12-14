@@ -56,11 +56,11 @@ export default function MonthlySalesChart() {
         colors: [theme === "dark" ? "#94A3B8" : "#364153"],
       },
       dropShadow: {
-        enabled: false,
+        enabled: true,
       },
     },
     stroke: {
-      show: false,
+      show: true,
     },
     xaxis: {
       categories: points.map((point) =>
@@ -84,7 +84,7 @@ export default function MonthlySalesChart() {
     },
     yaxis: {
       min: 0,
-      tickAmount: 4,
+    tickAmount: 10,
       labels: {
         show: true,
       },
@@ -103,7 +103,7 @@ export default function MonthlySalesChart() {
       },
       xaxis: {
         lines: {
-          show: false,
+          show: true,
         },
       },
     },
@@ -131,7 +131,7 @@ export default function MonthlySalesChart() {
     },
     tooltip: {
       x: {
-        show: false,
+        show: true,
       },
       y: {
         formatter: (val: number) => `${val.toFixed(1)}%`,
@@ -160,7 +160,7 @@ export default function MonthlySalesChart() {
             options={options}
             series={series}
             type="bar"
-            height={370}
+            height={340}
           />
         </div>
       </ScrollArea>

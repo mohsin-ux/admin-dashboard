@@ -20,20 +20,14 @@ export default function EcommercePage() {
     queryFn: dashboardApi.getSummary,
   });
 
-  // 2. Fetch Sales Today
-  const { data: salesToday, isLoading: isSalesLoading } = useQuery({
-    queryKey: ["dashboard-sales-today"],
-    queryFn: dashboardApi.getSalesToday,
-  });
-
-  // 3. Fetch Low Stock (only for Admin/Inventory Manager)
+  // 2. Fetch Low Stock (only for Admin/Inventory Manager)
   const { data: lowStock } = useQuery({
     queryKey: ["dashboard-low-stock"],
     queryFn: () => dashboardApi.getLowStock(5),
     // enabled: user?.role === "ADMIN" || user?.role === "INVENTORY_MANAGER",
   });
 
-  if (isSummaryLoading || isSalesLoading) {
+  if (isSummaryLoading) {
     return <div className="p-6 text-gray-500">Loading dashboard...</div>;
   }
   return (
@@ -57,13 +51,10 @@ export default function EcommercePage() {
         </div>
 
         <div className="col-span-12 xl:col-span-5">
-          <MonthlyTarget
-            salesToday={salesToday}
-            totalRevenue={summary?.totalRevenue}
-          />
+          <MonthlyTarget />
         </div>
 
-        <div className="col-span-12">
+        {/* <div className="col-span-12">
           <StatisticsChart />
         </div>
 
@@ -73,7 +64,7 @@ export default function EcommercePage() {
 
         <div className="col-span-12 xl:col-span-7">
           <RecentOrders />
-        </div>
+        </div> */}
       </div>
     </>
   );

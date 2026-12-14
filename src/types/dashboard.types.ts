@@ -44,3 +44,13 @@ export interface DashboardReportParams {
   from?: string;
   to?: string;
 }
+
+export interface MonthlyTarget {
+  month: string;
+  target: number;
+  revenue: number;
+  todayRevenue: number;
+  progress: number;
+  remaining: number;
+  lastMonthRevenue: number;
+}

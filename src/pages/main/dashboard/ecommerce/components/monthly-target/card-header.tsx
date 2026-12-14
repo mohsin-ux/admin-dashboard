@@ -1,13 +1,15 @@
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown";
-import { HorizontalDotsIcon } from "@/icons";
+import { PencilIcon } from "@/icons";
 
-export default function CardHeader() {
+interface CardHeaderProps {
+  monthLabel: string;
+  onEditTarget: () => void;
+}
+
+export default function CardHeader({
+  monthLabel,
+  onEditTarget,
+}: CardHeaderProps) {
   return (
     <div className="flex justify-between">
       <div>
@@ -15,19 +17,18 @@ export default function CardHeader() {
           Monthly Target
         </h3>
         <p className="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400">
-          Target you've set for each month
+          for {monthLabel}
         </p>
       </div>
 
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-xs" />}>
-          <HorizontalDotsIcon />
-        </DropdownMenuTrigger>{" "}
-        <DropdownMenuContent align="end" className="min-w-40">
-          <DropdownMenuItem>View More</DropdownMenuItem>
-          <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <Button
+        variant="ghost"
+        size="icon-xs"
+        aria-label="Edit monthly target"
+        onClick={onEditTarget}
+      >
+        <PencilIcon />
+      </Button>
     </div>
   );
 }

@@ -1,42 +1,41 @@
-import { ArrowDownIcon, ArrowUpIcon } from "@/icons";
+import { formatMoney } from "./format";
 
 interface StatProps {
   label: string;
   value: string;
-  trend: "up" | "down";
 }
 
-function Stat({ label, value, trend }: StatProps) {
+function Stat({ label, value }: StatProps) {
   return (
     <div>
       <p className="mb-1 text-center text-xs text-gray-500 sm:text-sm dark:text-gray-400">
         {label}
       </p>
-      <p className="flex items-center justify-center gap-1 text-base font-semibold text-gray-800 sm:text-lg dark:text-white/90">
+      <p className="text-center text-base font-semibold text-gray-800 sm:text-lg dark:text-white/90">
         {value}
-        {trend === "up" ? (
-          <ArrowUpIcon className="text-green-500" />
-        ) : (
-          <ArrowDownIcon className="text-red-500" />
-        )}
       </p>
     </div>
   );
 }
 
+interface MonthlyStatsProps {
+  target: number;
+  revenue: number;
+  todayRevenue: number;
+}
+
 export default function MonthlyStats({
-  salesToday,
-}: {
-  salesToday: any;
-  // totalRevenue: number;
-}) {
+  target,
+  revenue,
+  todayRevenue,
+}: MonthlyStatsProps) {
   return (
     <div className="flex items-center justify-center gap-5 px-6 py-3.5 sm:gap-8 sm:py-5">
-      <Stat label="Target" value="$20K" trend="down" />
+      <Stat label="Target" value={formatMoney(target)} />
       <div className="h-7 w-px bg-gray-200 dark:bg-gray-800" />
-      <Stat label="Revenue" value="Rs. 70K" trend="up" />
+      <Stat label="Revenue" value={formatMoney(revenue)} />
       <div className="h-7 w-px bg-gray-200 dark:bg-gray-800" />
-      <Stat label="Today" value={`Rs. ${salesToday.revenue}`} trend="up" />
+      <Stat label="Today" value={formatMoney(todayRevenue)} />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   type SalesToday,
   type LowStockProduct,
   type TopProduct,
+  type MonthlyTarget,
 } from "@/types/dashboard.types";
 
 export const dashboardApi = {
@@ -31,6 +32,14 @@ export const dashboardApi = {
     params: DashboardReportParams = {},
   ): Promise<DashboardReportPoint[]> => {
     const { data } = await api.get("/dashboard/report", { params });
+    return data.data;
+  },
+  getTarget: async (): Promise<MonthlyTarget> => {
+    const { data } = await api.get("/dashboard/target");
+    return data.data;
+  },
+  updateTarget: async (target: number): Promise<MonthlyTarget> => {
+    const { data } = await api.put("/dashboard/target", { target });
     return data.data;
   },
 };
