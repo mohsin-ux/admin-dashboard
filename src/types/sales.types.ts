@@ -16,4 +16,5 @@ export interface Sale {
   totalQuantity: number;
   createdAt: string;
   items: SaleItem[];
+  user: Record<string, string>;
 }

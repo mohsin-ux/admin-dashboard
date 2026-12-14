@@ -55,12 +55,12 @@ export default function DataTableContent({
             >
               {labels.category}
             </TableCell>
-            <TableCell
+            {/* <TableCell
               isHeader
               className="h-11 min-w-28 px-4 py-3 text-start text-sm font-normal text-gray-500 dark:text-gray-400"
             >
               {labels.status}
-            </TableCell>
+            </TableCell> */}
             <TableCell isHeader className="h-11 min-w-16 py-3 pe-5 sm:pe-6" />
           </TableRow>
         </TableHead>

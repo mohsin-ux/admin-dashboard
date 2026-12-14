@@ -26,11 +26,11 @@ export default function SalesPage() {
     sales?.map((sale): DataTableRow => ({
       id: sale.id,
       name: `Sale #${sale.id.slice(-6).toUpperCase()}`, // Shortened ID for display
-      brand: sale.userId.slice(-6).toUpperCase(), // Cashier ID (shortened)
+      brand: sale.user.name,
       date: new Date(sale.createdAt).toLocaleString(),
       price: `$${Number(sale.totalAmount).toFixed(2)}`,
       category: `${sale.totalQuantity} Items`,
-      status: "Success", // Sales are always successful (they are already in the DB)
+      // status: "Success",
     })) || [];
 
   const salesLabels: DataTableLabels = {

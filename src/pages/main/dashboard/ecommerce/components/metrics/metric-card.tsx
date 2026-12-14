@@ -45,7 +45,7 @@ export default function MetricCard({
           </h4>
         </div>
 
-        {badge !== undefined ? (
+        {/* {badge !== undefined ? (
           badge
         ) : change ? (
           <Badge color={direction === "down" ? "error" : "success"}>
@@ -56,7 +56,7 @@ export default function MetricCard({
             )}
             {change}
           </Badge>
-        ) : null}
+        ) : null} */}
       </div>
 
       {children}

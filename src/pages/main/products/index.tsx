@@ -59,8 +59,7 @@ export default function ProductsPage() {
       date: new Date(p.createdAt).toLocaleDateString(),
       price: `$${Number(p.salePrice).toFixed(2)}`,
       category: `Stock: ${p.stockQuantity}`,
-      // If stock is low, mark as "Failed" so it turns red. Otherwise "Success" (green).
-      status: p.stockQuantity > 5 ? "Success" : "Failed",
+      // status: p.stockQuantity > 5 ? "Success" : "Failed",
     })) || [];
 
   const productLabels: DataTableLabels = {

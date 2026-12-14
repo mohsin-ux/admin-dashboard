@@ -16,7 +16,7 @@ import {
 export default function DataTable({
   data = dataTableDemoData,
   className,
-  itemsPerPage = 10,
+  itemsPerPage = 6,
   labels,
   title = "Latest Transactions",
   onEdit,

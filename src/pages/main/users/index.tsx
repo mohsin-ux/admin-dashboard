@@ -65,7 +65,7 @@ export default function UsersPage() {
     date: "Date Joined",
     price: "Phone",
     category: "Role",
-    status: "Active",
+    // status: "Active",
   };
 
   return (

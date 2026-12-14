@@ -8,7 +8,7 @@ export interface DataTableRow {
   date: string;
   price: string;
   category: string;
-  status: string;
+  // status: string;
 }
 
 export interface DataTableLabels {

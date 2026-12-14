@@ -15,6 +15,7 @@ import {
 } from "@/icons";
 import { cn } from "@/utils";
 import type { DataTableRow } from "./types";
+import { capitalize } from "@/utils/helpers";
 
 interface TableRowItemProps {
   transaction: DataTableRow;
@@ -52,7 +53,10 @@ export default function TableRowItem({
         </div>
       </TableCell>
       <TableCell className="min-w-44 px-4 py-3 text-start text-sm whitespace-nowrap text-gray-700 dark:text-gray-400">
-        {transaction.brand}
+        {capitalize(transaction.brand)}
+      </TableCell>
+      <TableCell className="min-w-44 px-4 py-3 text-start text-sm whitespace-nowrap text-gray-700 dark:text-gray-400">
+        {transaction.date}
       </TableCell>
       <TableCell className="min-w-32 px-4 py-3 text-start text-sm whitespace-nowrap text-gray-700 dark:text-gray-400">
         {transaction.price}
@@ -60,7 +64,7 @@ export default function TableRowItem({
       <TableCell className="min-w-36 px-4 py-3 text-start text-sm whitespace-nowrap text-gray-700 dark:text-gray-400">
         {transaction.category}
       </TableCell>
-      <TableCell className="min-w-28 px-4 py-3 text-start text-sm whitespace-nowrap">
+      {/* <TableCell className="min-w-28 px-4 py-3 text-start text-sm whitespace-nowrap">
         <Badge
           size="sm"
           color={
@@ -73,7 +77,7 @@ export default function TableRowItem({
         >
           {transaction.status}
         </Badge>
-      </TableCell>
+      </TableCell> */}
       <TableCell className="min-w-16 py-3 pe-5 text-end whitespace-nowrap sm:pe-6">
         <div className="flex items-center justify-end gap-1">
           {onEdit && (
