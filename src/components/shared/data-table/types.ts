@@ -17,7 +17,7 @@ export interface DataTableLabels {
   date: string;
   price: string;
   category: string;
-  status: string;
+  // status: string;
 }
 
 export interface DataTableProps {
@@ -28,6 +28,8 @@ export interface DataTableProps {
   title?: string;
   onEdit?: (row: DataTableRow) => void;
   onDelete?: (row: DataTableRow) => void;
+  onResetPassword?: (row: DataTableRow) => void;
+  showActionButtons?: (row: DataTableRow) => boolean;
 }
 
 export interface DataTableContentProps {
@@ -37,4 +39,6 @@ export interface DataTableContentProps {
   title?: string;
   onEdit?: (row: DataTableRow) => void;
   onDelete?: (row: DataTableRow) => void;
+  onResetPassword?: (row: DataTableRow) => void;
+  showActionButtons?: (row: DataTableRow) => boolean;
 }

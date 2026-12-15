@@ -8,8 +8,8 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { Link, useNavigate, useLocation } from "react-router";
-import { EyeCloseIcon, EyeIcon } from "@/icons";
+import { Link, useNavigate, useSearchParams } from "react-router";
+import { CheckCircleIcon, EyeCloseIcon, EyeIcon } from "@/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -20,13 +20,15 @@ import { getApiErrorMessage } from "@/api/api";
 import { authApi } from "@/api/auth.api"; // <-- Import your API
 import { useAuthStore } from "@/store/auth-store"; // <-- Import Zustand
 import ErrorAlert from "@/pages/others/ui-elements/alerts/components/error-alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function SignInFormFields() {
   const [showPassword, setShowPassword] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null); // <-- ADD THIS
 
   const navigate = useNavigate();
-  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const passwordChanged = searchParams.get("changed") === "1";
   const setUser = useAuthStore((state) => state.setUser);
 
   const {
@@ -51,10 +53,12 @@ export default function SignInFormFields() {
       setUser(data.user);
       toast.success("Logged in successfully");
 
-      // Redirect to the page they came from, or home
-      const from = location.state?.from?.pathname || "/";
-      navigate("/", { replace: true });
-      console.log("location", from);
+      if (data.user.mustChangePassword) {
+        navigate("/change-password", { replace: true });
+        return;
+      }
+
+      navigate("/dashboard", { replace: true });
     },
     onError: (error: unknown) => {
       const message = getApiErrorMessage(error, "Something went wrong");
@@ -77,6 +81,16 @@ export default function SignInFormFields() {
       className="space-y-5"
       noValidate
     >
+      {passwordChanged && (
+        <Alert variant="success" className="p-4">
+          <CheckCircleIcon className="size-5" />
+          <AlertTitle>Password changed</AlertTitle>
+          <AlertDescription>
+            Your password has been updated. Please sign in with your new
+            password.
+          </AlertDescription>
+        </Alert>
+      )}
       {apiError && <ErrorAlert title="Login Failed" message={apiError} />}
       <Field data-invalid={Boolean(errors.email)}>
         <FieldLabel className="mb-1.5 block">

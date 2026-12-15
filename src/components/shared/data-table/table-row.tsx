@@ -6,6 +6,7 @@ import {
   // AppleIcon,
   BoxIcon,
   // EnvatoIcon,
+  KeyIcon,
   PencilIcon,
   // NetflixIcon,
   // PaypalIcon,
@@ -18,9 +19,11 @@ import type { DataTableRow } from "./types";
 import { capitalize } from "@/utils/helpers";
 
 interface TableRowItemProps {
-  transaction: DataTableRow;
-  onEdit?: (transaction: DataTableRow) => void;
-  onDelete?: (transaction: DataTableRow) => void;
+  item: DataTableRow;
+  onEdit?: (item: DataTableRow) => void;
+  onDelete?: (item: DataTableRow) => void;
+  onResetPassword?: (item: DataTableRow) => void;
+  showActionButtons?: (item: DataTableRow) => boolean;
 }
 
 const defaultBrand = {
@@ -29,10 +32,13 @@ const defaultBrand = {
 };
 
 export default function TableRowItem({
-  transaction,
+  item,
   onEdit,
   onDelete,
+  onResetPassword,
+  showActionButtons,
 }: TableRowItemProps) {
+  const shouldShowActionButtons = showActionButtons?.(item) ?? true;
   const brand = defaultBrand;
 
   return (
@@ -48,58 +54,73 @@ export default function TableRowItem({
             {brand.icon}
           </div>
           <span className="text-sm font-medium whitespace-nowrap text-gray-800 dark:text-white/90">
-            {transaction.name}
+            {item.name}
           </span>
         </div>
       </TableCell>
       <TableCell className="min-w-44 px-4 py-3 text-start text-sm whitespace-nowrap text-gray-700 dark:text-gray-400">
-        {capitalize(transaction.brand)}
+        {capitalize(item.brand)}
       </TableCell>
       <TableCell className="min-w-44 px-4 py-3 text-start text-sm whitespace-nowrap text-gray-700 dark:text-gray-400">
-        {transaction.date}
+        {item.date}
       </TableCell>
       <TableCell className="min-w-32 px-4 py-3 text-start text-sm whitespace-nowrap text-gray-700 dark:text-gray-400">
-        {transaction.price}
+        {item.price}
       </TableCell>
       <TableCell className="min-w-36 px-4 py-3 text-start text-sm whitespace-nowrap text-gray-700 dark:text-gray-400">
-        {transaction.category}
+        {item.category}
       </TableCell>
       {/* <TableCell className="min-w-28 px-4 py-3 text-start text-sm whitespace-nowrap">
         <Badge
           size="sm"
           color={
-            transaction.status.toLowerCase() === "success"
+            item.status.toLowerCase() === "success"
               ? "success"
-              : transaction.status.toLowerCase() === "pending"
+              : item.status.toLowerCase() === "pending"
                 ? "warning"
                 : "error"
           }
         >
-          {transaction.status}
+          {item.status}
         </Badge>
       </TableCell> */}
       <TableCell className="min-w-16 py-3 pe-5 text-end whitespace-nowrap sm:pe-6">
         <div className="flex items-center justify-end gap-1">
-          {onEdit && (
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              aria-label="Edit product"
-              onClick={() => onEdit(transaction)}
-            >
-              <PencilIcon className="size-4" />
-            </Button>
-          )}
-          {onDelete && (
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              aria-label="Delete product"
-              className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
-              onClick={() => onDelete(transaction)}
-            >
-              <TrashBinIcon className="size-4" />
-            </Button>
+          {shouldShowActionButtons && (
+            <>
+              {onResetPassword && (
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label="Reset password"
+                  title="Reset password"
+                  onClick={() => onResetPassword(item)}
+                >
+                  <KeyIcon className="size-4" />
+                </Button>
+              )}
+              {onEdit && (
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label="Edit product"
+                  onClick={() => onEdit(item)}
+                >
+                  <PencilIcon className="size-4" />
+                </Button>
+              )}
+              {onDelete && (
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label="Delete product"
+                  className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
+                  onClick={() => onDelete(item)}
+                >
+                  <TrashBinIcon className="size-4" />
+                </Button>
+              )}
+            </>
           )}
         </div>
       </TableCell>

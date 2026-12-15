@@ -6,7 +6,12 @@ import FormElementsPage from "@/pages/main/forms/form-elements";
 import { BlankPage, Error404Page } from "@/pages/main/pages";
 import ProfilePage from "@/pages/main/profile";
 import BasicTablesPage from "@/pages/main/tables/basic-tables";
-import { AuthLayout, SignInPage, SignUpPage } from "@/pages/others/auth";
+import {
+  AuthLayout,
+  ChangePasswordPage,
+  SignInPage,
+  SignUpPage,
+} from "@/pages/others/auth";
 import BarChartPage from "@/pages/others/charts/bar-chart";
 import LineChartPage from "@/pages/others/charts/line-chart";
 import Alerts from "@/pages/others/ui-elements/alerts";
@@ -34,6 +39,7 @@ export default function App() {
             {/* <-- Wraps everything below */}
             <Route element={<AppLayout />}>
               <Route index element={<EcommercePage />} />
+              <Route path="/dashboard" element={<EcommercePage />} />
               <Route path="/products" element={<ProductList />} />
               <Route path="/sales" element={<SalesPage />} />
               <Route path="/users" element={<UsersPage />} />
@@ -67,6 +73,7 @@ export default function App() {
           <Route element={<AuthLayout />}>
             <Route path="/signin" element={<SignInPage />} />
             <Route path="/signup" element={<SignUpPage />} />
+            <Route path="/change-password" element={<ChangePasswordPage />} />
           </Route>
 
           {/* Full-width / Error / Status Pages */}

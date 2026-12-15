@@ -17,6 +17,8 @@ export default function DataTableContent({
   labels,
   onEdit,
   onDelete,
+  onResetPassword,
+  showActionButtons,
 }: DataTableContentProps) {
   const rows = table.getRowModel().rows;
 
@@ -70,9 +72,11 @@ export default function DataTableContent({
             rows.map((row) => (
               <TableRowItem
                 key={row.original.id}
-                transaction={row.original}
+                item={row.original}
                 onEdit={onEdit}
                 onDelete={onDelete}
+                onResetPassword={onResetPassword}
+                showActionButtons={showActionButtons}
               />
             ))
           ) : (

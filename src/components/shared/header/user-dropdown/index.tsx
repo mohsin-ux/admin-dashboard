@@ -16,12 +16,13 @@ import {
   // InfoCircleIcon,
   // UserCircleIcon,
   ChevronDownIcon,
+  KeyIcon,
   LogOutIcon,
 } from "@/icons";
 import { cn } from "@/utils";
 import { capitalize } from "@/utils/helpers";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 // ADDED: Imports for Logout
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authApi } from "@/api/auth.api";
@@ -167,7 +168,12 @@ export default function UserDropdown() {
           </DropdownMenuPortal>
         </DropdownMenuSub> */}
 
-        {/* <DropdownMenuSeparator /> */}
+        <DropdownMenuSeparator />
+
+        <DropdownMenuItem render={<Link to="/change-password" />}>
+          <KeyIcon className="size-6" />
+          Change password
+        </DropdownMenuItem>
 
         {/* CHANGED: Replaced the Link with an onClick to trigger logout */}
         <DropdownMenuItem

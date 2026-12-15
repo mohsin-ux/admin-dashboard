@@ -20,4 +20,10 @@ export const userApi = {
   remove: async (id: string): Promise<void> => {
     await api.delete(`/users/${id}`);
   },
+  resetPassword: async (id: string, newPassword: string): Promise<string> => {
+    const { data } = await api.patch(`/users/${id}/reset-password`, {
+      newPassword,
+    });
+    return data.data?.message || data.message;
+  },
 };

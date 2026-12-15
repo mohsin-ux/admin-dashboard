@@ -2,8 +2,10 @@ export interface StoreUser {
   id: string;
   name: string;
   email: string;
-  phone?: string;
-  role: { name: string } | null; // The nested role object from your backend
+  phone?: string | null;
+  roleId?: string | null;
+  role: { id?: string; name: string } | null; // The nested role object from your backend
+  mustChangePassword?: boolean;
   createdAt: string;
 }
 

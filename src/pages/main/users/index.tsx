@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { userApi } from "@/api/users.api";
 import DataTable from "@/components/shared/data-table";
 import type {
   DataTableLabels,
   DataTableRow,
 } from "@/components/shared/data-table/types";
+import { ResetPasswordDialog } from "@/components/shared/reset-password-dialog";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "@/icons";
 import { useAuthStore } from "@/store/auth-store";
@@ -15,9 +16,11 @@ import { UserFormModal } from "./components/user-form-modal";
 
 export default function UsersPage() {
   const user = useAuthStore((state) => state.user);
+  const queryClient = useQueryClient();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<StoreUser | null>(null);
   const [deletingUser, setDeletingUser] = useState<StoreUser | null>(null);
+  const [resettingUser, setResettingUser] = useState<StoreUser | null>(null);
 
   // Role Protection: Kick non-admins out
   // if (user?.role !== "ADMIN") {
@@ -42,6 +45,19 @@ export default function UsersPage() {
   const handleDelete = (row: DataTableRow) => {
     const target = findUser(row);
     if (target) setDeletingUser(target);
+  };
+
+  const handleResetPassword = (row: DataTableRow) => {
+    const target = findUser(row);
+    if (target) setResettingUser(target);
+  };
+
+  const showActionButtons = (row: DataTableRow) => {
+    const target = findUser(row);
+    if (!target || !user) return false;
+
+    // Owners cannot be edited, deleted, or reset from the employee list.
+    return target.id !== user.id && target.role?.name !== "ADMIN";
   };
 
   if (isLoading)
@@ -95,6 +111,8 @@ export default function UsersPage() {
         labels={userLabels}
         onEdit={handleEdit}
         onDelete={handleDelete}
+        onResetPassword={handleResetPassword}
+        showActionButtons={showActionButtons}
       />
 
       <UserFormModal
@@ -109,6 +127,26 @@ export default function UsersPage() {
       <DeleteUserDialog
         user={deletingUser}
         onClose={() => setDeletingUser(null)}
+      />
+
+      <ResetPasswordDialog
+        open={Boolean(resettingUser)}
+        onOpenChange={(open) => {
+          if (!open) setResettingUser(null);
+        }}
+        title="Reset employee password"
+        description={`Set a temporary password for ${resettingUser?.name ?? "this employee"}. They will be required to change it after signing in.`}
+        errorFallback="Failed to reset employee password"
+        successMessage="Employee password reset successfully"
+        onReset={async (newPassword) => {
+          if (!resettingUser) return;
+          const message = await userApi.resetPassword(
+            resettingUser.id,
+            newPassword,
+          );
+          await queryClient.invalidateQueries({ queryKey: ["users"] });
+          return message;
+        }}
       />
     </div>
   );

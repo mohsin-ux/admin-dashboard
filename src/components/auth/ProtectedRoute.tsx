@@ -10,6 +10,11 @@ export function ProtectedRoute() {
     return <Navigate to="/signin" replace state={{ from: location }} />;
   }
 
+  // Forced password change before using the app
+  if (user.mustChangePassword) {
+    return <Navigate to="/change-password" replace />;
+  }
+
   // If they are logged in, render the child routes
   return <Outlet />;
 }

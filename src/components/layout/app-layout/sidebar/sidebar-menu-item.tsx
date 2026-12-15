@@ -35,7 +35,10 @@ export default function SidebarMenuItem({
           pathname.startsWith("/ai-settings")),
     ),
   );
-  const isDirectActive = Boolean(nav.path && nav.path === pathname);
+  const isDirectActive = Boolean(
+    nav.path &&
+    (nav.path === pathname || (nav.path === "/" && pathname === "/dashboard")),
+  );
   const isItemActive = hasSubItems ? isOpen || hasActiveChild : isDirectActive;
   const isPanelOpen = showContent && isOpen;
 

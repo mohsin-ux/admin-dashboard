@@ -21,6 +21,8 @@ export default function DataTable({
   title = "Latest Transactions",
   onEdit,
   onDelete,
+  onResetPassword,
+  showActionButtons,
 }: DataTableProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [pagination, setPagination] = useState<PaginationState>({
@@ -92,6 +94,8 @@ export default function DataTable({
           labels={labels}
           onEdit={onEdit}
           onDelete={onDelete}
+          onResetPassword={onResetPassword}
+          showActionButtons={showActionButtons}
         />
       </CardContent>
 

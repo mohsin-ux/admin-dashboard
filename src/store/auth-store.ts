@@ -1,12 +1,18 @@
 import { create } from "zustand";
 
+export interface AuthRole {
+  id?: string;
+  name: string;
+}
+
 export interface User {
   id: string;
   name: string;
   email: string;
-  role: string | null;
-  storeId: string | null;
-  isSuperAdmin: boolean;
+  phone?: string | null;
+  roleId?: string | null;
+  role: AuthRole | null;
+  mustChangePassword: boolean;
 }
 
 interface AuthState {
