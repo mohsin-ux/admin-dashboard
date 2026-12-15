@@ -6,7 +6,10 @@ export const authApi = {
     email: string;
     password: string;
   }): Promise<{ user: User }> => {
-    const { data } = await api.post("/auth/login", payload);
+    const { data } = await api.post("/auth/login", {
+      ...payload,
+      client: "dashboard",
+    });
     return data.data;
   },
   me: async (): Promise<User> => {
