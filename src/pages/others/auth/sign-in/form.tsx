@@ -84,10 +84,9 @@ export default function SignInFormFields() {
       {passwordChanged && (
         <Alert variant="success" className="p-4">
           <CheckCircleIcon className="size-5" />
-          <AlertTitle>Password changed</AlertTitle>
+          <AlertTitle>Password updated</AlertTitle>
           <AlertDescription>
-            Your password has been updated. Please sign in with your new
-            password.
+            Please sign in with your new password.
           </AlertDescription>
         </Alert>
       )}
@@ -155,7 +154,7 @@ export default function SignInFormFields() {
           </FieldLabel>
         </Field>
         <Link
-          to="/reset-password"
+          to="/forgot-password"
           className="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400"
         >
           Forgot password?

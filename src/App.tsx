@@ -9,6 +9,8 @@ import BasicTablesPage from "@/pages/main/tables/basic-tables";
 import {
   AuthLayout,
   ChangePasswordPage,
+  ForgotPasswordPage,
+  ResetPasswordPage,
   SignInPage,
   SignUpPage,
 } from "@/pages/others/auth";
@@ -74,6 +76,8 @@ export default function App() {
             <Route path="/signin" element={<SignInPage />} />
             <Route path="/signup" element={<SignUpPage />} />
             <Route path="/change-password" element={<ChangePasswordPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
           </Route>
 
           {/* Full-width / Error / Status Pages */}

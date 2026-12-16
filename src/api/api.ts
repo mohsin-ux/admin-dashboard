@@ -12,6 +12,19 @@ export const api = axios.create({
   withCredentials: true,
 });
 
+// Pages that are reachable without a session. A failed refresh on these
+// pages must not bounce the visitor to the sign-in screen.
+const PUBLIC_AUTH_PATHS = [
+  "/signin",
+  "/signup",
+  "/forgot-password",
+  "/reset-password",
+];
+
+export function isPublicAuthPath(pathname: string) {
+  return PUBLIC_AUTH_PATHS.includes(pathname);
+}
+
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
@@ -21,7 +34,7 @@ api.interceptors.response.use(
 
     if (status === 401 && url.includes("/auth/refresh")) {
       useAuthStore.getState().clearUser();
-      if (window.location.pathname !== "/signin") {
+      if (!isPublicAuthPath(window.location.pathname)) {
         window.location.href = "/signin";
       }
       return Promise.reject(error);
@@ -30,6 +43,8 @@ api.interceptors.response.use(
     const isAuthEndpoint =
       url.includes("/auth/login") ||
       url.includes("/auth/change-password") ||
+      url.includes("/auth/forgot-password") ||
+      url.includes("/auth/reset-password") ||
       url.includes("/auth/refresh") ||
       url.includes("/auth/logout");
 
@@ -47,7 +62,7 @@ api.interceptors.response.use(
       return api(original);
     } catch {
       useAuthStore.getState().clearUser();
-      if (window.location.pathname !== "/signin") {
+      if (!isPublicAuthPath(window.location.pathname)) {
         window.location.href = "/signin";
       }
       return Promise.reject(error);
