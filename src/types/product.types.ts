@@ -11,7 +11,7 @@ export interface Product {
 export interface CreateProductPayload {
   name: string;
   sku?: string;
-  costPrice: number;
+  costPrice?: number;
   salePrice: number;
   stockQuantity: number;
 }

@@ -11,6 +11,7 @@ import { useAuthStore } from "@/store/auth-store";
 import type { Product } from "@/types/product.types";
 import { useState } from "react";
 import { DeleteProductDialog } from "./components/delete-product-dialog";
+import { ImportProductsButton } from "./components/import-products-button";
 import { ProductFormModal } from "./components/product-form-modal";
 
 export default function ProductsPage() {
@@ -68,7 +69,7 @@ export default function ProductsPage() {
     date: "Date",
     price: "Sale Price",
     category: "Stock Quantity",
-    status: "Stock Status",
+    // status: "Stock Status",
   };
 
   return (
@@ -84,9 +85,12 @@ export default function ProductsPage() {
           </p>
         </div>
         {true && (
-          <Button size="sm" onClick={() => setIsModalOpen(true)}>
-            <PlusIcon className="mr-2 size-4" /> Add Product
-          </Button>
+          <div className="flex items-center gap-2">
+            <ImportProductsButton />
+            <Button size="sm" onClick={() => setIsModalOpen(true)}>
+              <PlusIcon className="mr-2 size-4" /> Add Product
+            </Button>
+          </div>
         )}
       </div>
 

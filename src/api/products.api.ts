@@ -6,8 +6,8 @@ export const productApi = {
     const { data } = await api.get("/products");
     return data.data || data; // Depending on your global response interceptor
   },
-  create: async (payload: CreateProductPayload): Promise<Product> => {
-    const { data } = await api.post("/products", payload);
+  create: async (products: CreateProductPayload[]): Promise<Product[]> => {
+    const { data } = await api.post("/products", { products });
     return data.data || data;
   },
   update: async (

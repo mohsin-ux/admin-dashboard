@@ -47,10 +47,13 @@ export function ProductFormModal({
   }, [isOpen, product]);
 
   const saveMutation = useMutation({
-    mutationFn: (payload: CreateProductPayload) =>
-      product
-        ? productApi.update(product.id, payload)
-        : productApi.create(payload),
+    mutationFn: async (payload: CreateProductPayload) => {
+      if (product) {
+        await productApi.update(product.id, payload);
+      } else {
+        await productApi.create([payload]);
+      }
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["products"] });
       toast.success(
