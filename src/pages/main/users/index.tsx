@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { userApi } from "@/api/users.api";
+import { ROLES } from "@/constants/roles";
 import DataTable from "@/components/shared/data-table";
 import type {
   DataTableLabels,
@@ -57,7 +58,7 @@ export default function UsersPage() {
     if (!target || !user) return false;
 
     // Owners cannot be edited, deleted, or reset from the employee list.
-    return target.id !== user.id && target.role?.name !== "ADMIN";
+    return target.id !== user.id && target.role?.name !== ROLES.ADMIN;
   };
 
   if (isLoading)

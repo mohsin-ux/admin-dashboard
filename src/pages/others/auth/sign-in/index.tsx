@@ -1,10 +1,7 @@
-import { Link } from "react-router";
-import { ChevronLeftIcon } from "@/icons";
 import { cn } from "@/utils";
 import AuthDivider from "../divider";
 import SignInFormFields from "./form";
 import SignInHeader from "./header";
-import { SocialButtons } from "./social-button";
 
 export default function SignIn() {
   return (

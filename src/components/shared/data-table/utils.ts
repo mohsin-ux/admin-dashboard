@@ -37,7 +37,7 @@ export const dataTableGlobalFilterFn = (
   return (
     name.toLowerCase().includes(query) ||
     category.toLowerCase().includes(query) ||
-    status.toLowerCase().includes(query) ||
+    (status?.toLowerCase().includes(query) ?? false) ||
     price.toLowerCase().includes(query) ||
     date.toLowerCase().includes(query)
   );

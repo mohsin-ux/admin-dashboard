@@ -1,4 +1,3 @@
-import NotificationDropdown from "@/components/shared/header/notification-dropdown";
 import ThemeToggleButton from "@/components/shared/header/theme-toggler";
 import UserDropdown from "@/components/shared/header/user-dropdown";
 import { Badge } from "@/components/ui/badge";

@@ -1,15 +1,10 @@
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  useSidebar,
-} from "@/components/ui/sidebar";
+import { Sidebar, SidebarContent, useSidebar } from "@/components/ui/sidebar";
 import { useState } from "react";
 import { useLocation } from "react-router";
+import { useAuthStore } from "@/store/auth-store";
 import { navItems, othersItems, supportItems } from "./data";
 import AppSidebarHeader from "./sidebar-header";
 import SidebarNavGroup from "./sidebar-nav-group";
-import SidebarWidget from "./sidebar-widget";
 import type { MenuType, NavItem } from "./types";
 
 const menuSections: { type: MenuType; label: string; items: NavItem[] }[] = [
@@ -40,6 +35,7 @@ const findMatchingSubmenu = (path: string) => {
 export default function AppSidebar() {
   const { open, isMobile, isHovered } = useSidebar();
   const { pathname } = useLocation();
+  const role = useAuthStore((state) => state.user?.role?.name);
 
   const showContent = open || isHovered || isMobile;
 
@@ -67,9 +63,15 @@ export default function AppSidebar() {
     });
   };
 
-  const activeSections = menuSections.filter(
-    (section) => section.items.length > 0,
-  );
+  const activeSections = menuSections
+    .map((section) => ({
+      ...section,
+      items: section.items.filter(
+        (item) =>
+          !item.roles || (role !== undefined && item.roles.includes(role)),
+      ),
+    }))
+    .filter((section) => section.items.length > 0);
 
   return (
     <Sidebar side="left" collapsible="icon">

@@ -1,19 +1,13 @@
 import { PageMeta } from "@/components/shared/page-meta";
-import DemographicCard from "./components/demographic-card";
 import EcommerceMetrics from "./components/metrics";
 import MonthlySalesChart from "./components/monthly-sales-chart";
 import MonthlyTarget from "./components/monthly-target";
-import RecentOrders from "./components/recent-orders";
 import SalesReport from "./components/sales-report";
-import StatisticsChart from "./components/statistics-chart";
 
 import { useQuery } from "@tanstack/react-query";
 import { dashboardApi } from "@/api/dashboard.api";
-import { useAuthStore } from "@/store/auth-store";
 
 export default function EcommercePage() {
-  const user = useAuthStore((state) => state.user);
-
   // 1. Fetch Summary
   const { data: summary, isLoading: isSummaryLoading } = useQuery({
     queryKey: ["dashboard-summary"],
@@ -21,7 +15,7 @@ export default function EcommercePage() {
   });
 
   // 2. Fetch Low Stock (only for Admin/Inventory Manager)
-  const { data: lowStock } = useQuery({
+  useQuery({
     queryKey: ["dashboard-low-stock"],
     queryFn: () => dashboardApi.getLowStock(5),
     // enabled: user?.role === "ADMIN" || user?.role === "INVENTORY_MANAGER",

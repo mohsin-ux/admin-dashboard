@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { userApi } from "@/api/users.api";
+import { ROLES } from "@/constants/roles";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -33,7 +34,7 @@ export function UserFormModal({ isOpen, onClose, user }: UserFormModalProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [phone, setPhone] = useState("");
-  const [roleName, setRoleName] = useState("SALESMAN"); // Default role
+  const [roleName, setRoleName] = useState<string>(ROLES.SALESMAN); // Default role
   const [apiError, setApiError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -43,7 +44,7 @@ export function UserFormModal({ isOpen, onClose, user }: UserFormModalProps) {
     setEmail(user?.email ?? "");
     setPassword("");
     setPhone(user?.phone ?? "");
-    setRoleName(user?.role?.name ?? "SALESMAN");
+    setRoleName(user?.role?.name ?? ROLES.SALESMAN);
     setApiError(null);
     setShowPassword(false);
   }, [isOpen, user]);
@@ -172,10 +173,20 @@ export function UserFormModal({ isOpen, onClose, user }: UserFormModalProps) {
             <select
               value={roleName}
               onChange={(e) => setRoleName(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:text-white/90"
+              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90"
             >
-              <option value="SALESMAN">Salesman</option>
-              <option value="INVENTORY_MANAGER">Inventory Manager</option>
+              <option
+                value={ROLES.SALESMAN}
+                className="bg-white text-gray-800 dark:bg-gray-900 dark:text-white/90"
+              >
+                Salesman
+              </option>
+              <option
+                value={ROLES.INVENTORY_MANAGER}
+                className="bg-white text-gray-800 dark:bg-gray-900 dark:text-white/90"
+              >
+                Inventory Manager
+              </option>
             </select>
           </Field>
 

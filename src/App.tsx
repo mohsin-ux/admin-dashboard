@@ -1,5 +1,7 @@
 import AppLayout from "@/components/layout/app-layout";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute"; // <-- Import it
+import { RequireRole } from "@/components/auth/RequireRole";
+import { ROLES } from "@/constants/roles";
 import CalendarPage from "@/pages/main/calendar";
 import EcommercePage from "@/pages/main/dashboard/ecommerce";
 import FormElementsPage from "@/pages/main/forms/form-elements";
@@ -40,11 +42,21 @@ export default function App() {
             {" "}
             {/* <-- Wraps everything below */}
             <Route element={<AppLayout />}>
-              <Route index element={<EcommercePage />} />
-              <Route path="/dashboard" element={<EcommercePage />} />
-              <Route path="/products" element={<ProductList />} />
-              <Route path="/sales" element={<SalesPage />} />
-              <Route path="/users" element={<UsersPage />} />
+              <Route element={<RequireRole allowed={[ROLES.ADMIN]} />}>
+                <Route path="/users" element={<UsersPage />} />
+                <Route index element={<EcommercePage />} />
+                <Route path="/dashboard" element={<EcommercePage />} />
+                <Route path="/sales" element={<SalesPage />} />
+              </Route>
+              <Route
+                element={
+                  <RequireRole
+                    allowed={[ROLES.ADMIN, ROLES.INVENTORY_MANAGER]}
+                  />
+                }
+              >
+                <Route path="/products" element={<ProductList />} />
+              </Route>
 
               {/* Others Page */}
               <Route path="/profile" element={<ProfilePage />} />

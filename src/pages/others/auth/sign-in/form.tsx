@@ -17,6 +17,7 @@ import { useMutation } from "@tanstack/react-query"; // <-- Added
 import { toast } from "sonner"; // Assuming you want toasts, or use alert()
 import { signInSchema, type SignInFormData } from "./schema";
 import { getApiErrorMessage } from "@/api/api";
+import { ROLES } from "@/constants/roles";
 import { authApi } from "@/api/auth.api"; // <-- Import your API
 import { useAuthStore } from "@/store/auth-store"; // <-- Import Zustand
 import ErrorAlert from "@/pages/others/ui-elements/alerts/components/error-alert";
@@ -58,7 +59,11 @@ export default function SignInFormFields() {
         return;
       }
 
-      navigate("/dashboard", { replace: true });
+      const defaultPath =
+        data.user.role?.name === ROLES.INVENTORY_MANAGER
+          ? "/products"
+          : "/dashboard";
+      navigate(defaultPath, { replace: true });
     },
     onError: (error: unknown) => {
       const message = getApiErrorMessage(error, "Something went wrong");

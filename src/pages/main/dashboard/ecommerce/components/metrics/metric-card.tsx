@@ -1,5 +1,3 @@
-import { Badge } from "@/components/ui/badge";
-import { ArrowDownIcon, ArrowUpIcon } from "@/icons";
 import { cn } from "@/utils";
 import React from "react";
 
@@ -18,9 +16,6 @@ export default function MetricCard({
   icon,
   title,
   value,
-  change,
-  direction = "up",
-  badge,
   className,
   children,
 }: MetricCardProps) {

@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { productApi } from "@/api/products.api";
+import { ROLES } from "@/constants/roles";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "@/icons";
 import DataTable from "@/components/shared/data-table";
@@ -19,8 +20,10 @@ export default function ProductsPage() {
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [deletingProduct, setDeletingProduct] = useState<Product | null>(null);
   const user = useAuthStore((state) => state.user);
-  // const canCreate =
-  //   user?.role === "ADMIN" || user?.role === "INVENTORY_MANAGER";
+  const role = user?.role?.name;
+  const canManageProducts =
+    role === ROLES.ADMIN || role === ROLES.INVENTORY_MANAGER;
+  const canDeleteProducts = role === ROLES.ADMIN;
 
   const {
     data: products,
@@ -84,7 +87,7 @@ export default function ProductsPage() {
             Manage your store inventory
           </p>
         </div>
-        {true && (
+        {canManageProducts && (
           <div className="flex items-center gap-2">
             <ImportProductsButton />
             <Button size="sm" onClick={() => setIsModalOpen(true)}>
@@ -98,8 +101,8 @@ export default function ProductsPage() {
       <DataTable
         labels={productLabels}
         data={mappedData}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
+        onEdit={canManageProducts ? handleEdit : undefined}
+        onDelete={canDeleteProducts ? handleDelete : undefined}
       />
 
       <ProductFormModal

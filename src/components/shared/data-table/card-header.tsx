@@ -1,11 +1,10 @@
-import { Button } from "@/components/ui/button";
 import { CardTitle } from "@/components/ui/card";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { CalendarIcon, SearchIcon } from "@/icons";
+import { SearchIcon } from "@/icons";
 import { cn } from "@/utils";
 
 export interface CardHeaderProps {
