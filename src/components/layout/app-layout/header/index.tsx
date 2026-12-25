@@ -1,4 +1,5 @@
 import ThemeToggleButton from "@/components/shared/header/theme-toggler";
+import { APP_LOGO, APP_NAME } from "@/constants/branding";
 import UserDropdown from "@/components/shared/header/user-dropdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -57,17 +58,11 @@ export default function AppHeader() {
             )}
           </Button>
 
-          <Link to="/" className="xl:hidden">
-            <img
-              className="h-8 w-38.5 dark:hidden"
-              src="/images/logo/logo.svg"
-              alt="Logo"
-            />
-            <img
-              className="hidden h-8 w-38.5 dark:block"
-              src="/images/logo/logo-dark.svg"
-              alt="Logo"
-            />
+          <Link to="/" className="flex items-center gap-2 xl:hidden">
+            <img src={APP_LOGO} alt={APP_NAME} className="size-8 shrink-0" />
+            <span className="text-lg font-semibold whitespace-nowrap text-gray-800 dark:text-white/90">
+              {APP_NAME}
+            </span>
           </Link>
 
           <Button

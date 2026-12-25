@@ -1,4 +1,5 @@
 import GridShape from "@/components/shared/grid-shape";
+import { APP_LOGO, APP_NAME, APP_TAGLINE } from "@/constants/branding";
 import { Link, Outlet } from "react-router";
 import ThemeToggler from "./theme-toggler";
 
@@ -13,13 +14,13 @@ export default function AuthLayout() {
 
             <div className="flex max-w-xs flex-col items-center">
               <Link to="/" className="mb-4 flex items-center gap-3">
-                <img src="/favicon.svg" alt="Logo" className="size-10" />
+                <img src={APP_LOGO} alt={APP_NAME} className="size-10" />
                 <span className="text-xl font-semibold text-white">
-                  Store Management
+                  {APP_NAME}
                 </span>
               </Link>
               <p className="text-center text-gray-400 dark:text-white/60">
-                Manage your inventory, sales, and store staff in one place.
+                {APP_TAGLINE}
               </p>
             </div>
           </div>

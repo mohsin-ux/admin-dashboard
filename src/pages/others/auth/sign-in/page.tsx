@@ -1,11 +1,12 @@
 import { PageMeta } from "@/components/shared/page-meta";
+import { getPageTitle } from "@/constants/branding";
 import SignIn from "./index";
 
 export default function SignInPage() {
   return (
     <>
       <PageMeta
-        title="Sign In | Store Management"
+        title={getPageTitle("Sign In")}
         description="Sign in to your store management dashboard."
       />
       <SignIn />
