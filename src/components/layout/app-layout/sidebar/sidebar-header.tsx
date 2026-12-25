@@ -10,22 +10,12 @@ export default function AppSidebarHeader({
 }: AppSidebarHeaderProps) {
   return (
     <SidebarHeader className="px-5 py-8">
-      <Link to="/">
-        {showContent ? (
-          <>
-            <img
-              className="h-10 w-37.5 dark:hidden"
-              src="/images/logo/logo.svg"
-              alt="Logo"
-            />
-            <img
-              className="hidden h-10 w-37.5 dark:block"
-              src="/images/logo/logo-dark.svg"
-              alt="Logo"
-            />
-          </>
-        ) : (
-          <img src="/images/logo/logo-icon.svg" alt="Logo" className="size-8" />
+      <Link to="/" className="flex items-center gap-3">
+        <img src="/favicon.svg" alt="Logo" className="size-8 shrink-0" />
+        {showContent && (
+          <span className="text-lg font-semibold whitespace-nowrap text-gray-800 dark:text-white/90">
+            Gadgets Gallery
+          </span>
         )}
       </Link>
     </SidebarHeader>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { userApi } from "@/api/users.api";
 import { ROLES } from "@/constants/roles";
+import { PageMeta } from "@/components/shared/page-meta";
 import DataTable from "@/components/shared/data-table";
 import type {
   DataTableLabels,
@@ -86,69 +87,75 @@ export default function UsersPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-gray-800 dark:text-white/90">
-            Employees
-          </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            Manage your store staff
-          </p>
+    <>
+      <PageMeta
+        title="Employees | Admin Dashboard"
+        description="Manage your store staff."
+      />
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold text-gray-800 dark:text-white/90">
+              Employees
+            </h1>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Manage your store staff
+            </p>
+          </div>
+          <Button
+            size="sm"
+            onClick={() => {
+              setEditingUser(null);
+              setIsModalOpen(true);
+            }}
+          >
+            <PlusIcon className="mr-2 size-4" /> Add Employee
+          </Button>
         </div>
-        <Button
-          size="sm"
-          onClick={() => {
+
+        <DataTable
+          data={mappedData}
+          labels={userLabels}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+          onResetPassword={handleResetPassword}
+          showActionButtons={showActionButtons}
+        />
+
+        <UserFormModal
+          isOpen={isModalOpen}
+          user={editingUser}
+          onClose={() => {
+            setIsModalOpen(false);
             setEditingUser(null);
-            setIsModalOpen(true);
           }}
-        >
-          <PlusIcon className="mr-2 size-4" /> Add Employee
-        </Button>
+        />
+
+        <DeleteUserDialog
+          user={deletingUser}
+          onClose={() => setDeletingUser(null)}
+        />
+
+        <ResetPasswordDialog
+          open={Boolean(resettingUser)}
+          onOpenChange={(open) => {
+            if (!open) setResettingUser(null);
+          }}
+          title="Reset employee password"
+          description={`Set a temporary password for ${resettingUser?.name ?? "this employee"}. They will be required to change it after signing in.`}
+          errorFallback="Failed to reset employee password"
+          successMessage="Employee password reset successfully"
+          onReset={async (newPassword) => {
+            if (!resettingUser) return;
+            const message = await userApi.resetPassword(
+              resettingUser.id,
+              newPassword,
+            );
+            await queryClient.invalidateQueries({ queryKey: ["users"] });
+            return message;
+          }}
+        />
       </div>
-
-      <DataTable
-        data={mappedData}
-        labels={userLabels}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        onResetPassword={handleResetPassword}
-        showActionButtons={showActionButtons}
-      />
-
-      <UserFormModal
-        isOpen={isModalOpen}
-        user={editingUser}
-        onClose={() => {
-          setIsModalOpen(false);
-          setEditingUser(null);
-        }}
-      />
-
-      <DeleteUserDialog
-        user={deletingUser}
-        onClose={() => setDeletingUser(null)}
-      />
-
-      <ResetPasswordDialog
-        open={Boolean(resettingUser)}
-        onOpenChange={(open) => {
-          if (!open) setResettingUser(null);
-        }}
-        title="Reset employee password"
-        description={`Set a temporary password for ${resettingUser?.name ?? "this employee"}. They will be required to change it after signing in.`}
-        errorFallback="Failed to reset employee password"
-        successMessage="Employee password reset successfully"
-        onReset={async (newPassword) => {
-          if (!resettingUser) return;
-          const message = await userApi.resetPassword(
-            resettingUser.id,
-            newPassword,
-          );
-          await queryClient.invalidateQueries({ queryKey: ["users"] });
-          return message;
-        }}
-      />
-    </div>
+    </>
   );
 }

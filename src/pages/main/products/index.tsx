@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { productApi } from "@/api/products.api";
 import { ROLES } from "@/constants/roles";
+import { PageMeta } from "@/components/shared/page-meta";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "@/icons";
 import DataTable from "@/components/shared/data-table";
@@ -76,48 +77,54 @@ export default function ProductsPage() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header with Create Button */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-gray-800 dark:text-white/90">
-            Products
-          </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            Manage your store inventory
-          </p>
-        </div>
-        {canManageProducts && (
-          <div className="flex items-center gap-2">
-            <ImportProductsButton />
-            <Button size="sm" onClick={() => setIsModalOpen(true)}>
-              <PlusIcon className="mr-2 size-4" /> Add Product
-            </Button>
+    <>
+      <PageMeta
+        title="Products | Admin Dashboard"
+        description="Manage your store inventory."
+      />
+      <div className="space-y-6">
+        {/* Header with Create Button */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold text-gray-800 dark:text-white/90">
+              Products
+            </h1>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Manage your store inventory
+            </p>
           </div>
-        )}
+          {canManageProducts && (
+            <div className="flex items-center gap-2">
+              <ImportProductsButton />
+              <Button size="sm" onClick={() => setIsModalOpen(true)}>
+                <PlusIcon className="mr-2 size-4" /> Add Product
+              </Button>
+            </div>
+          )}
+        </div>
+
+        {/* The Table Component */}
+        <DataTable
+          labels={productLabels}
+          data={mappedData}
+          onEdit={canManageProducts ? handleEdit : undefined}
+          onDelete={canDeleteProducts ? handleDelete : undefined}
+        />
+
+        <ProductFormModal
+          isOpen={isModalOpen}
+          product={editingProduct}
+          onClose={() => {
+            setIsModalOpen(false);
+            setEditingProduct(null);
+          }}
+        />
+
+        <DeleteProductDialog
+          product={deletingProduct}
+          onClose={() => setDeletingProduct(null)}
+        />
       </div>
-
-      {/* The Table Component */}
-      <DataTable
-        labels={productLabels}
-        data={mappedData}
-        onEdit={canManageProducts ? handleEdit : undefined}
-        onDelete={canDeleteProducts ? handleDelete : undefined}
-      />
-
-      <ProductFormModal
-        isOpen={isModalOpen}
-        product={editingProduct}
-        onClose={() => {
-          setIsModalOpen(false);
-          setEditingProduct(null);
-        }}
-      />
-
-      <DeleteProductDialog
-        product={deletingProduct}
-        onClose={() => setDeletingProduct(null)}
-      />
-    </div>
+    </>
   );
 }

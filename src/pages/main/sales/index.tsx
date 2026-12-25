@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { saleApi } from "@/api/sales.api";
+import { PageMeta } from "@/components/shared/page-meta";
 import DataTable from "@/components/shared/data-table";
 import {
   type DataTableLabels,
@@ -43,20 +44,26 @@ export default function SalesPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-gray-800 dark:text-white/90">
-            Sales History
-          </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            View all completed transactions
-          </p>
+    <>
+      <PageMeta
+        title="Sales | Admin Dashboard"
+        description="View all completed transactions."
+      />
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold text-gray-800 dark:text-white/90">
+              Sales History
+            </h1>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              View all completed transactions
+            </p>
+          </div>
         </div>
-      </div>
 
-      {/* Reusing the products table with sales-specific labels */}
-      <DataTable data={mappedData} labels={salesLabels} />
-    </div>
+        {/* Reusing the products table with sales-specific labels */}
+        <DataTable data={mappedData} labels={salesLabels} />
+      </div>
+    </>
   );
 }
